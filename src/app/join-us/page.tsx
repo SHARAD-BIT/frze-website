@@ -15,6 +15,7 @@ import { Badge, Button, SectionHeading } from "@/components/ui/Primitives";
 import { TestimonialSwitcher } from "@/components/sections/TestimonialSwitcher";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/join-us" },
   title: "Become a Host on FRZE",
   description:
     "Apply to become a verified FRZE Host. Set your own schedule, talk on topics you know best, and earn transparent per-minute payouts.",

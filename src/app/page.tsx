@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import {
@@ -20,6 +21,11 @@ import { TestimonialSwitcher } from "@/components/sections/TestimonialSwitcher";
 import { DownloadBanner } from "@/components/sections/DownloadBanner";
 
 export const dynamic = "force-dynamic";
+
+// Canonical only — no openGraph here, or it would replace the layout's og:site_name.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const siteUrl = FRZE_CONFIG.siteUrl.replace(/\/$/, "");
 const jsonLd = {

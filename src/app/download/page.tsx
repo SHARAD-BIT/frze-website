@@ -6,6 +6,7 @@ import { CALLER_TESTIMONIALS, FRZE_CONFIG } from "@/lib/frze-data";
 import { Badge, Button } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/download" },
   title: "Download FRZE App",
   description:
     "Download FRZE for Android (com.frze.app) on Google Play Store. Start private 1-on-1 audio and video calls with verified hosts.",

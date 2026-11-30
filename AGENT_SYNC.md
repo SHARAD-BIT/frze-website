@@ -1,5 +1,7 @@
 # AGENT_SYNC — Claude Code ⇄ Antigravity shared channel
 
+> ⏸️ **Antigravity: PAUSED as of 2026-11-30 (User decision).** Do not pick up any task from this file. Claude Code now implements tasks directly. This file is kept as the record of the SEO mission and the User's manual tasks (U1–U3).
+
 This file is the single source of truth between **Claude Code** (planner / reviewer) and **Antigravity** (implementer).
 The **User** runs the manual steps (Google Search Console, DNS, social bios) and approves deploys.
 
@@ -47,8 +49,8 @@ Codebase facts: Next.js 15 App Router in `src/app/`. Site URL comes from `FRZE_C
 | T2 | `src/app/sitemap.ts` | Antigravity | Flash-tier | ✅ VERIFIED |
 | T3 | favicon.ico + icon.png + apple-icon.png | Antigravity | Flash-tier | ✅ VERIFIED |
 | T4 | Homepage JSON-LD (Organization + WebSite) + site-name metadata | Antigravity | Pro-tier (e.g. Gemini 3 Pro) | ✅ VERIFIED |
-| T5 | Per-page canonical URLs | Antigravity | Pro-tier | **ACTIVE** |
-| T6 | Full build check → commit → push (deploy) → live check | Antigravity (needs User approval) | Pro-tier | TODO |
+| T5 | Per-page canonical URLs | Claude | — | ✅ DONE (local, not yet deployed) |
+| T6 | Full build check → commit → push (deploy) → live check | Claude (needs User approval) | — | T1–T4 already live (commit `23827ff`); T5 awaiting deploy approval |
 | U1 | Google Search Console: verify, submit sitemap, request indexing | **User** | — | TODO (after T6 is live) |
 | U2 | External signals: Play listing website + social bios | **User** | — | TODO (can start now) |
 | U3 | (Optional) make `www.frzeapp.in` redirect to `https://frzeapp.in` | **User** | — | TODO |
@@ -438,7 +440,9 @@ notes / questions:
 
 ---
 
-## T5 — Per-page canonical URLs  · Status: ACTIVE
+## T5 — Per-page canonical URLs  · Status: ✅ DONE by Claude (local, not yet deployed)
+
+**Claude (2026-11-30):** Implemented directly. 12 static pages got `alternates: { canonical: "/<path>" }`; homepage got a canonical-only `metadata` export (no openGraph); blog post `generateMetadata` uses `/blog/${encodeURIComponent(post.slug)}` (same encoding as sitemap, omitted when the post doesn't exist). Layout untouched. Verified: typecheck + build clean; served locally, all 16 sitemap URLs have exactly 1 canonical equal to their own `<loc>`; `og:site_name` still on every page; homepage still exactly 1 JSON-LD `<script>`; unknown blog slug (404) has no canonical.
 
 **Goal:** every indexable page declares its own canonical URL (`metadataBase` already = `https://frzeapp.in`, so relative paths are fine).
 
@@ -548,3 +552,5 @@ Format: `YYYY-MM-DD HH:MM · [Claude|Antigravity|User] · message`
 - 2026-11-30 · [Claude] · T3 VERIFIED (independent build, routes 200 with correct types, link tags on all page types, visual check OK). T4 is now ACTIVE — use a Pro-tier model (edits page.tsx + layout.tsx).
 - 2026-11-30 15:36 · [Antigravity] · Completed T4 (src/app/page.tsx JSON-LD + src/app/layout.tsx site-name metadata); typecheck, build, JSON-LD parse, og:site_name, and /how-it-works check verified; server stopped. Ready for Claude review: T4
 - 2026-11-30 · [Claude] · T4 VERIFIED (JSON-LD valid + homepage-only, logo 200, per-page og:title intact). Added 2 clarifications to T5 acceptance (trailing slash on `/`; don't add openGraph in page metadata). T5 is now ACTIVE — Pro-tier model (touches 14 files).
+- 2026-11-30 · [User] · Antigravity paused; Claude to implement directly from now on.
+- 2026-11-30 · [Claude] · Found T1–T4 already pushed (commit `23827ff`) and confirmed live: robots.txt, sitemap.xml, favicon/icons 200; homepage JSON-LD + og:site_name present. Implemented + verified T5 locally (14 files). Awaiting User OK to commit/push (= production deploy).

@@ -14,6 +14,7 @@ import { FRZE_CONFIG } from "@/lib/frze-data";
 import { Badge, Button, SectionHeading } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/safety" },
   title: "Safety & Trust",
   description:
     "Learn how FRZE protects callers and hosts with identity checks, unrecorded SRTP/DTLS calls, 24-hour moderation, and strict anti-off-platform payment rules.",

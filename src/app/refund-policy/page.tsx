@@ -4,6 +4,7 @@ import { LegalLayout } from "@/components/layout/LegalLayout";
 import { FRZE_CONFIG } from "@/lib/frze-data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/refund-policy" },
   title: "Coins & Refund Policy",
   description: "Returns, virtual coins, and refund policy for FRZE.",
 };

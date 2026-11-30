@@ -6,6 +6,7 @@ import { Badge, Button } from "@/components/ui/Primitives";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/help" },
   title: "Help & FAQ",
   description:
     "Frequently asked questions about FRZE privacy, host verification, safety controls, coin billing, and account deletion.",

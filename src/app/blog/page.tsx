@@ -6,6 +6,7 @@ import { getBlogPosts } from "@/lib/frze-api";
 import { Badge } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog & Stories",
   description:
     "Stories, communication guides, and safety updates from the FRZE community.",

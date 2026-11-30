@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Primitives";
 import { ContactForm } from "@/components/sections/ContactForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us",
   description:
     "Contact FRZE support, apply to become a verified host, or report a safety concern directly to our backend.",

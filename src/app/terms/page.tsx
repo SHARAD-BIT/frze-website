@@ -4,6 +4,7 @@ import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Service",
   description: "Terms of Service for FRZE.",
 };

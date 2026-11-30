@@ -15,6 +15,7 @@ import { Badge, Button, SectionHeading } from "@/components/ui/Primitives";
 import { DownloadBanner } from "@/components/sections/DownloadBanner";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/how-it-works" },
   title: "How FRZE Works",
   description:
     "Learn how to sign up with OTP on FRZE, choose a conversation topic, and connect via 1-on-1 audio, video, or text chat.",

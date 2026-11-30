@@ -5,6 +5,7 @@ import { LegalLayout } from "@/components/layout/LegalLayout";
 import { FRZE_CONFIG } from "@/lib/frze-data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description: "Privacy Policy for FRZE mobile applications and web services.",
 };

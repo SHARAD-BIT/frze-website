@@ -5,6 +5,7 @@ import { FRZE_CONFIG } from "@/lib/frze-data";
 import { Button } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/delete-account" },
   title: "Account & Data Deletion",
   description: "Request permanent deletion of your FRZE account and personal data.",
 };
