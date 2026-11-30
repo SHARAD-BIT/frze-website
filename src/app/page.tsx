@@ -21,6 +21,42 @@ import { DownloadBanner } from "@/components/sections/DownloadBanner";
 
 export const dynamic = "force-dynamic";
 
+const siteUrl = FRZE_CONFIG.siteUrl.replace(/\/$/, "");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "FRZE",
+      alternateName: "FRZE App",
+      legalName: FRZE_CONFIG.legalEntity,
+      url: `${siteUrl}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/brand/app_icon.png`,
+        width: 1024,
+        height: 1024,
+      },
+      email: FRZE_CONFIG.supportEmail,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: FRZE_CONFIG.supportEmail,
+      },
+      sameAs: [FRZE_CONFIG.playStoreUrl],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "FRZE",
+      alternateName: "FRZE App",
+      url: `${siteUrl}/`,
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
+};
+
 export default async function HomePage() {
   const [hosts, topics] = await Promise.all([
     getLeaderboardHosts(),
@@ -29,6 +65,10 @@ export default async function HomePage() {
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-[var(--border)]">
         <div className="pointer-events-none absolute -top-28 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-[var(--accent)]/15 blur-[120px]" />

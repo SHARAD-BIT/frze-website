@@ -21,6 +21,12 @@ export const metadata: Metadata = {
   description:
     "Connect 1-on-1 with verified FRZE hosts via private audio calls, video calls, and chat. Transparent wallet coins, 18+ verified community, and 24-hour moderation safety.",
   metadataBase: new URL(FRZE_CONFIG.siteUrl),
+  applicationName: "FRZE",
+  openGraph: {
+    siteName: "FRZE",
+    type: "website",
+    locale: "en_IN",
+  },
 };
 
 export default function RootLayout({
