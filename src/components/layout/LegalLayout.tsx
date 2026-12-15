@@ -1,52 +1,48 @@
 import React from "react";
 import Link from "next/link";
 import { FRZE_CONFIG } from "@/lib/frze-data";
-import { Badge } from "@/components/ui/Primitives";
+import { POLICY_LINKS } from "@/components/layout/Footer";
 
 export function LegalLayout({
-  badge,
   title,
-  updatedAt = "November 14, 2026",
+  updatedAt = "December 15, 2026",
   children,
 }: {
-  badge: string;
   title: string;
   updatedAt?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="frze-card rounded-[32px] p-6 sm:p-12 space-y-8">
-        <header className="border-b border-[var(--border)] pb-6 space-y-3">
-          <Badge tone="neutral">{badge}</Badge>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
-            {title}
-          </h1>
-          <div className="text-xs sm:text-sm text-[var(--text-muted)] space-y-1">
-            <p>
-              <strong>Last Updated:</strong> {updatedAt} • <strong>Entity:</strong>{" "}
-              {FRZE_CONFIG.legalEntity}
+    <div className="wrap section">
+      <div className="grid gap-10 lg:grid-cols-12">
+        <aside className="lg:col-span-3">
+          <nav aria-label="Policies" className="lg:sticky lg:top-24">
+            <p className="text-sm font-semibold text-[var(--text)]">Policies</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {POLICY_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-[var(--text-muted)] hover:text-[var(--accent)]">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+
+        <article className="lg:col-span-9">
+          <header className="border-b border-[var(--border)] pb-7">
+            <h1 className="h-section">{title}</h1>
+            <p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)]">
+              Last updated {updatedAt} · {FRZE_CONFIG.legalEntity} ·{" "}
+              <a href={`mailto:${FRZE_CONFIG.supportEmail}`} className="text-[var(--accent)] hover:underline">{FRZE_CONFIG.supportEmail}</a>{" "}
+              ·{" "}
+              <a href={FRZE_CONFIG.supportPhoneHref} className="text-[var(--accent)] hover:underline">{FRZE_CONFIG.supportPhone}</a>
             </p>
-            <p>
-              <strong>Official Support:</strong>{" "}
-              <a href={`mailto:${FRZE_CONFIG.supportEmail}`} className="text-[var(--accent)] hover:underline">
-                {FRZE_CONFIG.supportEmail}
-              </a>
-            </p>
+          </header>
+
+          <div className="max-w-3xl space-y-5 pt-8 text-[15px] leading-relaxed text-[var(--text-muted)] sm:text-base [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:font-[family-name:var(--font-display)] [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-[var(--text)] [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-[var(--text)] [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_strong]:text-[var(--text)]">
+            {children}
           </div>
-        </header>
-
-        <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[var(--text-muted)] [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:border-l-4 [&_h2]:border-[var(--accent)] [&_h2]:pl-3 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-[var(--text)] [&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-[var(--text)] [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_strong]:text-[var(--text)]">
-          {children}
-        </div>
-
-        <footer className="border-t border-[var(--border)] pt-6 flex flex-wrap gap-4 text-xs font-semibold text-[var(--text-muted)]">
-          <Link href="/privacy" className="hover:text-[var(--accent)]">Privacy Policy</Link>
-          <Link href="/terms" className="hover:text-[var(--accent)]">Terms of Service</Link>
-          <Link href="/refund-policy" className="hover:text-[var(--accent)]">Coins &amp; Refund Policy</Link>
-          <Link href="/community-guidelines" className="hover:text-[var(--accent)]">Community Guidelines</Link>
-          <Link href="/delete-account" className="hover:text-[var(--accent)]">Account Deletion</Link>
-        </footer>
+        </article>
       </div>
     </div>
   );

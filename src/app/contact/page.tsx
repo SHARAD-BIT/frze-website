@@ -1,77 +1,82 @@
 import type { Metadata } from "next";
 import React from "react";
-import { Mail, MapPin, ShieldCheck } from "lucide-react";
 import { FRZE_CONFIG } from "@/lib/frze-data";
-import { Badge } from "@/components/ui/Primitives";
+import { ArrowLink } from "@/components/ui/Primitives";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { GetAppBand } from "@/components/sections/GetAppBand";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  title: "Contact Us",
+  title: "Contact",
   description:
-    "Contact FRZE support, apply to become a verified host, or report a safety concern directly to our backend.",
+    "Write to the Frze team about a session, your wallet, your account, a safety concern, or becoming a guide. Email and phone details are on this page.",
 };
 
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string }>;
+  searchParams: Promise<{ type?: string | string[] }>;
 }) {
   const params = await searchParams;
-  const defaultType = params.type || "Caller Support";
+  const requested = Array.isArray(params.type) ? params.type[0] : params.type;
+  const defaultType = requested || "Caller Support";
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-5 space-y-6">
-          <Badge tone="teal">Connected to api.frzeapp.in</Badge>
-          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)]">
-            Talk to the <span className="frze-gradient-text">FRZE Team</span>
-          </h1>
-          <p className="text-base leading-relaxed text-[var(--text-muted)]">
-            Have a question about your wallet, want to apply as a verified FRZE Host, or need to escalate a safety concern? Submissions go straight to our Strapi admin dashboard.
-          </p>
+    <div>
+      <section className="wrap section">
+        <div className="grid gap-x-10 gap-y-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h1 className="h-section">
+              Write to the <em>Frze</em> team
+            </h1>
+            <p className="lead mt-5">
+              Ask about a session, your wallet or your account, report a safety concern, or find out about becoming a
+              guide. Use the form, or reach us directly.
+            </p>
 
-          <div className="frze-card rounded-3xl p-6 space-y-4">
-            <div className="flex items-start gap-3">
-              <Mail className="mt-0.5 h-5 w-5 text-[var(--accent)]" />
-              <div>
-                <p className="text-sm font-bold text-[var(--text)]">Official Support Email</p>
-                <a
-                  href={`mailto:${FRZE_CONFIG.supportEmail}`}
-                  className="text-sm text-[var(--text-muted)] hover:text-[var(--accent)]"
-                >
-                  {FRZE_CONFIG.supportEmail}
-                </a>
+            <dl className="mt-10 border-b border-[var(--border)]">
+              <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-t border-[var(--border)] py-4">
+                <dt className="text-sm text-[var(--text-muted)]">Email</dt>
+                <dd className="min-w-0 break-words font-semibold">
+                  <a href={`mailto:${FRZE_CONFIG.supportEmail}`} className="hover:text-[var(--accent)]">
+                    {FRZE_CONFIG.supportEmail}
+                  </a>
+                </dd>
               </div>
-            </div>
+              <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-t border-[var(--border)] py-4">
+                <dt className="text-sm text-[var(--text-muted)]">Phone</dt>
+                <dd className="font-semibold">
+                  <a href={FRZE_CONFIG.supportPhoneHref} className="hover:text-[var(--accent)]">
+                    {FRZE_CONFIG.supportPhone}
+                  </a>
+                </dd>
+              </div>
+              <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-t border-[var(--border)] py-4">
+                <dt className="text-sm text-[var(--text-muted)]">Company</dt>
+                <dd className="font-semibold">{FRZE_CONFIG.legalEntity}</dd>
+              </div>
+              <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-t border-[var(--border)] py-4">
+                <dt className="text-sm text-[var(--text-muted)]">Location</dt>
+                <dd className="font-semibold">{FRZE_CONFIG.location}</dd>
+              </div>
+            </dl>
 
-            <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 text-[var(--teal)]" />
-              <div>
-                <p className="text-sm font-bold text-[var(--text)]">Entity &amp; Jurisdiction</p>
-                <p className="text-sm text-[var(--text-muted)]">
-                  {FRZE_CONFIG.legalEntity} • {FRZE_CONFIG.location}
-                </p>
-              </div>
-            </div>
+            <p className="mt-8 leading-relaxed text-[var(--text-muted)]">
+              Safety reports are reviewed within 24 hours. Many everyday questions are already answered on the help
+              page.
+            </p>
+            <ArrowLink href="/help" className="mt-5">
+              Search the help page
+            </ArrowLink>
+          </div>
 
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 h-5 w-5 text-[var(--success)]" />
-              <div>
-                <p className="text-sm font-bold text-[var(--text)]">Moderation SLA</p>
-                <p className="text-sm text-[var(--text-muted)]">
-                  Safety reports are reviewed within 24 hours.
-                </p>
-              </div>
-            </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <ContactForm key={defaultType} defaultType={defaultType} />
           </div>
         </div>
+      </section>
 
-        <div className="lg:col-span-7">
-          <ContactForm defaultType={defaultType} />
-        </div>
-      </div>
+      <GetAppBand />
     </div>
   );
 }

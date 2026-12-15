@@ -1,29 +1,34 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { FloatingStoreButton } from "@/components/layout/FloatingStoreButton";
 import { FRZE_CONFIG } from "@/lib/frze-data";
 
-const plusJakarta = Plus_Jakarta_Sans({
+// Poppins is the app's own typeface; Fraunces is used for headlines only.
+const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
+  variable: "--font-poppins",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "FRZE — Talk. Connect. Vibe. | 1-on-1 Audio & Video Calls",
-    template: "%s | FRZE",
+    default: `Frze — ${FRZE_CONFIG.tagline} | 1-on-1 relationship advice sessions`,
+    template: "%s | Frze",
   },
-  description:
-    "Connect 1-on-1 with verified FRZE hosts via private audio calls, video calls, and chat. Transparent wallet coins, 18+ verified community, and 24-hour moderation safety.",
+  description: FRZE_CONFIG.description,
   metadataBase: new URL(FRZE_CONFIG.siteUrl),
-  applicationName: "FRZE",
+  applicationName: "Frze",
   openGraph: {
-    siteName: "FRZE",
+    siteName: "Frze",
     type: "website",
     locale: "en_IN",
   },
@@ -35,13 +40,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light" className={plusJakarta.variable}>
+    <html lang="en" data-theme="light" className={`${poppins.variable} ${fraunces.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
-          <FloatingStoreButton />
         </ThemeProvider>
       </body>
     </html>

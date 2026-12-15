@@ -1,162 +1,142 @@
 import type { Metadata } from "next";
 import React from "react";
-import { CheckCircle2, Download, ShieldCheck, Star } from "lucide-react";
-import { getHostTopics } from "@/lib/frze-api";
-import { CALLER_TESTIMONIALS, FRZE_CONFIG } from "@/lib/frze-data";
-import { Badge, Button } from "@/components/ui/Primitives";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { AppDemo } from "@/components/app/AppDemo";
+import { NotifyForm } from "@/components/sections/NotifyForm";
+import { StoreButton } from "@/components/ui/Primitives";
+import { FRZE_CONFIG } from "@/lib/frze-data";
+
+const live = FRZE_CONFIG.playStoreLive;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/download" },
-  title: "Download FRZE App",
-  description:
-    "Download FRZE for Android (com.frze.app) on Google Play Store. Start private 1-on-1 audio and video calls with verified hosts.",
+  title: "Get the app",
+  description: live
+    ? "Get Frze for Android on Google Play: private 1-on-1 advice sessions about dating, breakups and relationships, by voice or video, paid by the minute."
+    : "Frze for Android is coming soon on Google Play. Try the app's screens in a working preview, see what you need to sign in, and ask to be told when it is live.",
 };
 
-export default async function DownloadPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ host?: string }>;
-}) {
-  const params = await searchParams;
-  const hostSlug = params.host;
-  const topics = await getHostTopics();
+const NEEDS = [
+  {
+    term: "An Android phone",
+    detail: live
+      ? "Frze is an Android app. You install it from Google Play."
+      : "Frze is an Android app. Once it is on Google Play, you install it from there.",
+  },
+  {
+    term: "A way to sign in",
+    detail:
+      "A Google account or a mobile number. The app offers “Continue with Google” and “Continue with mobile number”, which sends a one-time code to your phone.",
+  },
+  {
+    term: "Eligibility",
+    detail: FRZE_CONFIG.eligibility,
+  },
+];
 
+const MORE = [
+  {
+    href: "/how-it-works",
+    label: "How a session works",
+    detail: "The app's screens in order, from choosing a topic to rating the call.",
+  },
+  {
+    href: "/safety",
+    label: "Safety",
+    detail: "How guides are approved, and how to block or report someone.",
+  },
+  {
+    href: "/help",
+    label: "Help",
+    detail: "Common questions, and how to reach the Frze team.",
+  },
+];
+
+export default function DownloadPage() {
   return (
-    <div>
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-6">
-            <Badge tone="teal">Available on Google Play</Badge>
-            <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-              Download <span className="frze-gradient-text">FRZE</span>
-              <span className="block text-2xl font-bold text-[var(--text-muted)] mt-2 sm:text-3xl">
-                Not just a call. Real connection.
-              </span>
+    <>
+      {/* Hero */}
+      <section className="wrap pb-16 pt-14 sm:pt-20 lg:pb-24">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-7">
+            <h1 className="h-display">
+              Get Frze on <em>Android</em>
             </h1>
+            <p className="lead mt-7 max-w-xl">
+              Private 1-to-1 sessions for dating clarity, breakup recovery, and relationship advice.{" "}
+              {live
+                ? "Frze is on Google Play for Android phones."
+                : "Frze is not on Google Play yet. It is coming soon, and until then you can try the app's screens in the preview on this page."}
+            </p>
+            <div className="mt-8">
+              <StoreButton />
+            </div>
 
-            {hostSlug && (
-              <div className="frze-card rounded-2xl border-[var(--teal)]/40 p-4 text-sm">
-                <p className="font-semibold text-[var(--text)]">
-                  Opening profile <span className="text-[var(--teal)]">@{hostSlug}</span>
+            {!live && (
+              <div className="rule mt-12 max-w-xl pt-8">
+                <h2 className="h-sub">Tell me when it&apos;s live</h2>
+                <p className="mt-3 leading-relaxed text-[var(--text-muted)]">
+                  Leave your name and email, and we will write to you when Frze is on Google Play.
                 </p>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
-                  Install or open FRZE below to connect directly via{" "}
-                  <a href={`${FRZE_CONFIG.shareScheme}${hostSlug}`} className="underline text-[var(--accent)]">
-                    {FRZE_CONFIG.shareScheme}{hostSlug}
-                  </a>
-                </p>
+                <NotifyForm className="mt-6" />
               </div>
             )}
-
-            <p className="text-base leading-relaxed text-[var(--text-muted)]">
-              Get instant access to verified FRZE hosts across audio calls, video calls, and private chat. Safe 18+ community, transparent coin wallet, and zero hidden subscriptions.
-            </p>
-
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Button href={FRZE_CONFIG.playStoreUrl} external variant="primary" size="lg">
-                <Download className="h-4 w-4" />
-                Get it on Google Play ({FRZE_CONFIG.packageId})
-              </Button>
-            </div>
-
-            <div className="flex flex-wrap gap-5 pt-3 text-xs text-[var(--text-muted)]">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-[var(--teal)]" />
-                Unrecorded Agora Audio &amp; Video
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-[var(--success)]" />
-                Razorpay &amp; Google Play Billing
-              </span>
-            </div>
           </div>
 
-          {/* Interactive Phone Store Preview */}
-          <div className="lg:col-span-6 flex justify-center">
-            <div className="w-full max-w-sm rounded-[40px] border-2 border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl">
-              <div className="rounded-[28px] border border-[var(--border)] bg-[var(--bg)] p-5 space-y-5">
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl frze-gradient-bg shadow-lg">
-                    <img
-                      src="/brand/app_icon.png"
-                      alt="FRZE App"
-                      className="h-9 w-9 rounded-lg object-contain"
-                    />
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-extrabold text-[var(--text)]">FRZE — Audio &amp; Video</h2>
-                    <p className="text-xs text-[var(--teal)]">{FRZE_CONFIG.legalEntity}</p>
-                    <p className="text-[11px] text-[var(--text-muted)]">{FRZE_CONFIG.packageId}</p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 divide-x divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] py-3 text-center">
-                  <div>
-                    <p className="text-sm font-extrabold text-[var(--text)] flex items-center justify-center gap-1">
-                      4.6 <Star className="h-3.5 w-3.5 fill-[var(--amber)] text-[var(--amber)]" />
-                    </p>
-                    <p className="text-[10px] text-[var(--text-muted)]">Rated</p>
-                  </div>
-                  <div>
-                    <p className="text-sm font-extrabold text-[var(--text)]">18+</p>
-                    <p className="text-[10px] text-[var(--text-muted)]">Verified Only</p>
-                  </div>
-                  <div>
-                    <p className="text-sm font-extrabold text-[var(--text)]">HD</p>
-                    <p className="text-[10px] text-[var(--text-muted)]">Audio &amp; Video</p>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                    Live Topics Inside FRZE
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {topics.slice(0, 6).map((t) => (
-                      <span
-                        key={t.label}
-                        className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] text-[var(--text)]"
-                      >
-                        {t.label}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <Button href={FRZE_CONFIG.playStoreUrl} external variant="primary" size="md" className="w-full">
-                  Install FRZE Now
-                </Button>
-              </div>
-            </div>
+          <div className="min-w-0 lg:col-span-5">
+            <AppDemo />
           </div>
         </div>
       </section>
 
-      {/* Review Snippets */}
-      <section className="border-t border-[var(--border)] bg-[var(--surface)]/50">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-extrabold text-[var(--text)] mb-10">
-            Loved by Callers Across India
-          </h2>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {CALLER_TESTIMONIALS.slice(0, 3).map((item) => (
-              <div key={item.id} className="frze-card rounded-3xl p-6 space-y-3">
-                <div className="flex gap-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-[var(--amber)] text-[var(--amber)]" />
-                  ))}
-                </div>
-                <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
-                <p className="text-xs font-bold text-[var(--text)]">
-                  {item.name} • {item.city}
-                </p>
+      {/* What you need */}
+      <section className="on-night">
+        <div className="wrap section grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <h2 className="h-section">
+              What you <em>need</em>
+            </h2>
+          </div>
+          <dl className="border-b border-[var(--night-line)] lg:col-span-7 lg:col-start-6">
+            {NEEDS.map((need) => (
+              <div key={need.term} className="rule grid gap-2 py-6 sm:grid-cols-[13rem_1fr] sm:gap-8">
+                <dt className="font-[family-name:var(--font-display)] text-xl leading-snug">{need.term}</dt>
+                <dd className="leading-relaxed text-[var(--on-night-muted)]">{need.detail}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
-    </div>
+
+      {/* Further reading */}
+      <section className="wrap section">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <h2 className="h-section">Before you install</h2>
+          </div>
+          <ul className="border-b border-[var(--border)] lg:col-span-7 lg:col-start-6">
+            {MORE.map((item) => (
+              <li key={item.href} className="rule">
+                <Link href={item.href} className="group flex items-center justify-between gap-6 py-6">
+                  <span>
+                    <span className="block font-[family-name:var(--font-display)] text-2xl leading-snug transition-colors group-hover:text-[var(--accent)]">
+                      {item.label}
+                    </span>
+                    <span className="mt-1.5 block text-sm leading-relaxed text-[var(--text-muted)]">
+                      {item.detail}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent)]"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

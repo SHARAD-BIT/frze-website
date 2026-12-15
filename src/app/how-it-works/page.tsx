@@ -1,193 +1,136 @@
 import type { Metadata } from "next";
 import React from "react";
-import {
-  CheckCircle2,
-  Coins,
-  Lock,
-  MessageCircle,
-  Mic,
-  PhoneCall,
-  ShieldCheck,
-  Smartphone,
-  Video,
-} from "lucide-react";
-import { Badge, Button, SectionHeading } from "@/components/ui/Primitives";
-import { DownloadBanner } from "@/components/sections/DownloadBanner";
+import { ArrowLink } from "@/components/ui/Primitives";
+import { GetAppBand } from "@/components/sections/GetAppBand";
+import { SessionCost } from "@/components/sections/SessionCost";
+import { SessionWalkthrough } from "@/components/sections/SessionWalkthrough";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/how-it-works" },
-  title: "How FRZE Works",
+  title: "How a session works",
   description:
-    "Learn how to sign up with OTP on FRZE, choose a conversation topic, and connect via 1-on-1 audio, video, or text chat.",
+    "Step through a Frze session on the app's own screens: say what you need help with, read a guide's profile and per-minute rate, call by voice or video, and pay by the minute from your wallet.",
 };
 
-export default function HowItWorksPage() {
-  const prompts = [
-    {
-      title: "Feeling overwhelmed after work?",
-      desc: "Talk out loud with a calm, verified listener instead of carrying stress into the night.",
-    },
-    {
-      title: "Need clarity on a tough choice?",
-      desc: "Bounce ideas around on career moves, college pressure, or everyday life decisions.",
-    },
-    {
-      title: "Practicing communication?",
-      desc: "Build confidence for interviews, presentations, or important conversations in your language.",
-    },
-    {
-      title: "Just need a real voice?",
-      desc: "Take a break from silent scrolling and enjoy genuine, respectful 1-on-1 conversation.",
-    },
-  ];
+const WALLET_FACTS = [
+  {
+    term: "The rate",
+    detail:
+      "Each guide has a per-minute rate for voice and another for video. Both are on the profile, so you see the price before you call.",
+  },
+  {
+    term: "The wallet",
+    detail:
+      "You pay from a wallet inside the app. Tap Add money, choose an amount, and it is added to your call balance.",
+  },
+  {
+    term: "Top-ups",
+    detail: "In the Android app, wallet top-ups are paid through Google Play.",
+  },
+];
 
+const NOT_FRZE = [
+  {
+    title: "Not a dating or matchmaking service",
+    detail:
+      "You call a guide for advice about your own situation. Frze is not a way to meet someone.",
+  },
+  {
+    title: "Not companionship",
+    detail:
+      "A session is for a question you bring, such as what to say after a breakup or how to raise something difficult with a partner.",
+  },
+  {
+    title: "Not medical, legal or financial advice",
+    detail: "Guides do not give medical, legal or financial advice. For those, speak to a qualified professional.",
+  },
+];
+
+export default function HowItWorksPage() {
   return (
-    <div>
+    <>
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center">
-        <div className="mx-auto max-w-3xl space-y-5">
-          <Badge tone="accent">How FRZE Works</Badge>
-          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-            Chill. Chat. <span className="frze-gradient-text">Connect.</span>
+      <section className="wrap pb-12 pt-14 sm:pt-20 lg:pb-16">
+        <div className="grid items-end gap-8 lg:grid-cols-12">
+          <h1 className="h-display lg:col-span-7">
+            How a session <em>works</em>
           </h1>
-          <p className="text-base text-[var(--text-muted)] sm:text-lg">
-            Real people, crystal-clear audio &amp; video, and a safe 18+ space built for authentic conversations.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="lead">
+              Browse by what you need help with, see each person&apos;s focus and rate, then call by voice or video.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
+              To begin, you sign in with &ldquo;Continue with Google&rdquo; or &ldquo;Continue with mobile
+              number&rdquo;, which sends a one-time code to your phone.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Step 1 & Step 2 */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-12">
-        <div className="frze-card rounded-[32px] p-8 sm:p-12 grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-4">
-            <Badge tone="teal">Step 1 • Quick OTP Onboarding</Badge>
-            <h2 className="text-3xl font-extrabold text-[var(--text)]">
-              Sign in within seconds
-            </h2>
-            <p className="text-base leading-relaxed text-[var(--text-muted)]">
-              Enter your mobile number for instant OTP verification—or continue with Google Sign-In. Verify you are 18+, pick your preferred topics, and you are ready to explore live hosts.
-            </p>
-            <ul className="space-y-2.5 text-sm text-[var(--text)] pt-2">
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[var(--teal)]" />
-                Mobile number stays 100% private from other users
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[var(--teal)]" />
-                Browse approved hosts and real topic tags immediately
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="frze-card-elevated rounded-3xl p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-[var(--text)]">Active 1-on-1 Call Preview</span>
-                <Badge tone="teal">HD Connected</Badge>
-              </div>
-              <div className="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-6 text-center space-y-4">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full frze-gradient-bg text-xl font-extrabold text-white">
-                  FR
-                </div>
-                <div>
-                  <p className="font-bold text-[var(--text)]">Verified FRZE Host</p>
-                  <p className="text-xs text-[var(--teal)]">04:18 • Encrypted Audio &amp; Video</p>
-                </div>
-                <div className="flex justify-center gap-3 pt-2">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface-elevated)] border border-[var(--border)]">
-                    <Mic className="h-4 w-4 text-[var(--text)]" />
-                  </span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface-elevated)] border border-[var(--border)]">
-                    <Video className="h-4 w-4 text-[var(--text)]" />
-                  </span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--danger)] text-white">
-                    <PhoneCall className="h-4 w-4" />
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* Walkthrough that drives the phone preview */}
+      <section className="wrap">
+        <div className="rule pb-20 pt-10 lg:pb-28 lg:pt-12">
+          <SessionWalkthrough />
         </div>
+      </section>
 
-        <div className="frze-card rounded-[32px] p-8 sm:p-12 grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6 lg:order-2 space-y-4">
-            <Badge tone="purple">Step 2 • Audio, Video, or Chat</Badge>
-            <h2 className="text-3xl font-extrabold text-[var(--text)]">
-              Choose the mode that feels comfortable
+      {/* Cost */}
+      <section className="on-night">
+        <div className="wrap section grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-6">
+            <h2 className="h-section">
+              What a session <em>costs</em>
             </h2>
-            <p className="text-base leading-relaxed text-[var(--text-muted)]">
-              Start with text chat if you prefer typing, jump onto a voice-only call when you want privacy, or switch to video call when you want face-to-face warmth. Recharge coins via Razorpay or Google Play Billing only when you need them.
+            <p className="lead mt-5 max-w-lg">
+              No subscription. You pay only for the minutes a session actually runs.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button href="/download" variant="primary" size="md">
-                Get FRZE App
-              </Button>
-              <Button href="/safety" variant="outline" size="md">
-                Safety Controls
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 lg:order-1">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {[
-                { icon: Mic, title: "Audio Calls", desc: "Low-latency voice powered by Agora RTC" },
-                { icon: Video, title: "Video Calls", desc: "Real-time 1-on-1 face-to-face connection" },
-                { icon: MessageCircle, title: "Live Chat", desc: "Text first at your own comfortable pace" },
-              ].map((mode) => (
-                <div key={mode.title} className="frze-card-elevated rounded-2xl p-5 space-y-2.5">
-                  <mode.icon className="h-6 w-6 text-[var(--accent)]" />
-                  <h3 className="text-sm font-bold text-[var(--text)]">{mode.title}</h3>
-                  <p className="text-xs leading-relaxed text-[var(--text-muted)]">{mode.desc}</p>
+            <dl className="mt-10">
+              {WALLET_FACTS.map((fact) => (
+                <div key={fact.term} className="rule grid gap-1.5 py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+                  <dt className="font-semibold">{fact.term}</dt>
+                  <dd className="leading-relaxed text-[var(--on-night-muted)]">{fact.detail}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
+            <ArrowLink href="/refund-policy" className="mt-6">
+              Wallet and refund policy
+            </ArrowLink>
+          </div>
+          <div className="min-w-0 lg:col-span-5 lg:col-start-8">
+            <SessionCost />
           </div>
         </div>
       </section>
 
-      {/* Why people use FRZE */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Everyday Moments"
-          title="Why People Open FRZE"
-          subtitle="A judgment-free space built around respectful peer listening and everyday clarity."
-        />
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {prompts.map((p) => (
-            <div key={p.title} className="frze-card rounded-3xl p-6 space-y-2">
-              <h3 className="text-base font-bold text-[var(--text)]">{p.title}</h3>
-              <p className="text-sm leading-relaxed text-[var(--text-muted)]">{p.desc}</p>
-            </div>
-          ))}
+      {/* What Frze is not */}
+      <section className="wrap section">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <h2 className="h-section">
+              What Frze is <em>not</em>
+            </h2>
+            <p className="mt-5 max-w-sm leading-relaxed text-[var(--text-muted)]">
+              Frze is for 1-on-1 advice about dating, breakups and relationships. These are the things it does not
+              do.
+            </p>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <ul className="border-b border-[var(--border)]">
+              {NOT_FRZE.map((item) => (
+                <li key={item.title} className="rule py-7">
+                  <h3 className="h-sub">{item.title}</h3>
+                  <p className="mt-2.5 max-w-xl leading-relaxed text-[var(--text-muted)]">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+            <ArrowLink href="/safety" className="mt-8">
+              How Frze keeps sessions safe
+            </ArrowLink>
+          </div>
         </div>
       </section>
 
-      {/* Trust metrics */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-          {[
-            { icon: Smartphone, title: "Android App", desc: "Native Flutter experience with background ring alerts on Google Play" },
-            { icon: Coins, title: "Pay As You Talk", desc: "Clear coin wallet rates before every call starts" },
-            { icon: Lock, title: "100% Unrecorded", desc: "Live audio & video streams are never archived" },
-          ].map((item) => (
-            <div key={item.title} className="frze-card rounded-3xl p-6 flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent)]/15 text-[var(--accent)]">
-                <item.icon className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-[var(--text)]">{item.title}</h3>
-                <p className="mt-1 text-sm text-[var(--text-muted)]">{item.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <DownloadBanner
-        title="Ready to try your first conversation?"
-        subtitle="Install FRZE from Google Play, verify in seconds, and talk with a verified host today."
-      />
-    </div>
+      <GetAppBand secondary={{ href: "/help", label: "Read common questions" }} />
+    </>
   );
 }

@@ -1,25 +1,30 @@
 import React from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { FRZE_CONFIG } from "@/lib/frze-data";
+
+type ButtonVariant = "primary" | "dark" | "light" | "outline" | "ghost" | "secondary";
+type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost";
-  size?: "sm" | "md" | "lg";
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   href?: string;
   external?: boolean;
 }
 
-const VARIANT_CLASSES: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  primary:
-    "bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90 shadow-[var(--shadow-glow)]",
-  secondary:
-    "bg-[var(--accent-secondary)] text-[var(--on-accent-secondary)] hover:opacity-90",
-  outline:
-    "bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)]",
-  ghost:
-    "bg-transparent text-[var(--text)] hover:bg-[var(--surface-elevated)]",
+const VARIANT_CLASSES: Record<ButtonVariant, string> = {
+  primary: "bg-[var(--accent)] text-[var(--on-accent)] hover:brightness-110 shadow-[var(--shadow-glow)]",
+  /** Navy fill. Use on light backgrounds. */
+  dark: "bg-[var(--night)] text-white hover:bg-[#0b0d4a]",
+  /** White fill. Use on the navy (.on-night) bands. */
+  light: "bg-white text-[#010228] hover:bg-[#ffe9e4]",
+  outline: "bg-transparent text-[var(--text)] border border-[var(--text)]/25 hover:border-[var(--text)]",
+  ghost: "bg-transparent text-[var(--text)] hover:bg-[var(--surface-elevated)]",
+  secondary: "bg-[var(--surface-elevated)] text-[var(--text)] hover:brightness-95",
 };
 
-const SIZE_CLASSES: Record<NonNullable<ButtonProps["size"]>, string> = {
+const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: "h-9 px-4 text-sm",
   md: "h-11 px-5 text-sm",
   lg: "h-13 px-7 text-base",
@@ -58,59 +63,87 @@ export function Button({
   );
 }
 
-export function Badge({
-  children,
-  tone = "accent",
+/**
+ * The Google Play button. The app is not on Google Play yet, so until
+ * FRZE_CONFIG.playStoreLive is true this renders a non-clickable
+ * "Coming soon on Google Play" marker instead of a link to a missing page.
+ */
+export function StoreButton({
+  size = "lg",
+  variant = "primary",
   className = "",
 }: {
-  children: React.ReactNode;
-  tone?: "accent" | "teal" | "amber" | "neutral" | "purple";
+  size?: ButtonSize;
+  variant?: ButtonVariant;
   className?: string;
 }) {
-  const toneClasses = {
-    accent: "bg-[var(--accent)]/15 text-[var(--accent)] border-[var(--accent)]/30",
-    teal: "bg-[var(--teal)]/15 text-[var(--teal)] border-[var(--teal)]/30",
-    amber: "bg-[var(--amber)]/15 text-[var(--amber)] border-[var(--amber)]/30",
-    purple:
-      "bg-[var(--accent-secondary)]/15 text-[var(--accent-secondary)] border-[var(--accent-secondary)]/30",
-    neutral: "bg-[var(--surface-elevated)] text-[var(--text-muted)] border-[var(--border)]",
-  };
-
+  if (FRZE_CONFIG.playStoreLive) {
+    return (
+      <Button href={FRZE_CONFIG.playStoreUrl} external size={size} variant={variant} className={className}>
+        <PlayGlyph />
+        Get it on Google Play
+      </Button>
+    );
+  }
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold tracking-wide ${toneClasses[tone]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full border border-dashed border-current/40 font-semibold opacity-80 ${SIZE_CLASSES[size]} ${className}`}
     >
-      {children}
+      <PlayGlyph />
+      Coming soon on Google Play
     </span>
   );
 }
 
-export function SectionHeading({
-  eyebrow,
+function PlayGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
+      <path d="M4.5 2.6v18.8c0 .5.5.8 1 .5l15.6-9.4c.4-.2.4-.8 0-1L5.5 2.1c-.5-.3-1 0-1 .5z" />
+    </svg>
+  );
+}
+
+/**
+ * Section heading. Left-aligned by default, set in the display serif.
+ * There is deliberately no small label/pill above the title.
+ * Wrap one or two words in <em> for the italic accent.
+ */
+export function SectionHead({
   title,
-  subtitle,
-  align = "center",
+  lead,
+  align = "left",
+  as = "h2",
+  className = "",
 }: {
-  eyebrow?: string;
   title: React.ReactNode;
-  subtitle?: string;
+  lead?: React.ReactNode;
   align?: "left" | "center";
+  as?: "h1" | "h2";
+  className?: string;
+}) {
+  const Tag = as;
+  return (
+    <div className={`${align === "center" ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
+      <Tag className="h-section">{title}</Tag>
+      {lead && <p className="lead mt-5">{lead}</p>}
+    </div>
+  );
+}
+
+/** Text link with an arrow. Use instead of a second button. */
+export function ArrowLink({
+  href,
+  children,
+  className = "",
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      {eyebrow && (
-        <div className={`mb-3 flex ${align === "center" ? "justify-center" : ""}`}>
-          <Badge>{eyebrow}</Badge>
-        </div>
-      )}
-      <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-[var(--text)]">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-          {subtitle}
-        </p>
-      )}
-    </div>
+    <Link href={href} className={`link-arrow ${className}`}>
+      {children}
+      <ArrowRight className="h-4 w-4" />
+    </Link>
   );
 }

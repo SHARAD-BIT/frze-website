@@ -7,20 +7,21 @@ import { FRZE_CONFIG } from "@/lib/frze-data";
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
-  description: "Privacy Policy for FRZE mobile applications and web services.",
+  description:
+    "How Frze handles personal data in the Android app for 1-on-1 advice sessions and on this website.",
 };
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout badge="Legal & Privacy" title="Privacy Policy for FRZE">
+    <LegalLayout title="Privacy Policy for Frze">
       <p>
-        FRZE is committed to protecting your privacy and providing transparent, industry-standard data safeguards across our Android application and web services.
+        Frze is an Android app, operated by {FRZE_CONFIG.legalEntity}, for private 1-on-1 advice sessions by voice or video call about dating, breakups and relationships. This policy explains what personal data we handle in the app and on this website, why we handle it, and the choices you have. Frze is committed to protecting your privacy and providing transparent, industry-standard data safeguards across our Android application and web services.
       </p>
 
       <h2>1. Information We Collect</h2>
       <ul>
         <li>
-          <strong>Account &amp; Authentication Data:</strong> Mobile phone number (required for secure OTP verification), user-defined display name, optional profile picture, age/date of birth (to verify strict 18+ eligibility), and bio.
+          <strong>Account &amp; Authentication Data:</strong> Mobile phone number (required for secure OTP verification), user-defined display name, optional profile picture, age/date of birth (to confirm you are 18 or older), and bio.
         </li>
         <li>
           <strong>Real-Time Communications &amp; Telemetry:</strong> Real-time voice and video call streams are relayed via secured media relay nodes. <strong>We do NOT record, monitor, or store the contents of your live voice or video calls.</strong> We collect ephemeral session metadata including call duration, timestamps, connection quality diagnostics, and completion status.
@@ -29,7 +30,7 @@ export default function PrivacyPage() {
           <strong>Device &amp; Diagnostics Data:</strong> Device model, OS version, unique device identifier, IP address, network carrier, and anonymized crash logs.
         </li>
         <li>
-          <strong>Financial &amp; Transaction Logs:</strong> In-app coin purchase records, wallet balance history, and host payout withdrawal records. Sensitive card and banking data are processed through certified PCI-DSS payment gateways.
+          <strong>Financial &amp; Transaction Logs:</strong> Wallet top-up records, wallet balance history, and guide payout withdrawal records. Sensitive card and banking data for wallet top-ups are processed through Google Play Billing.
         </li>
       </ul>
 
@@ -53,10 +54,10 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Agora.io:</strong> Real-time encrypted SRTP/DTLS audio &amp; video relay.</li>
         <li><strong>Google Firebase:</strong> Phone Auth OTP, Firebase Cloud Messaging (FCM), and Crashlytics.</li>
-        <li><strong>Razorpay &amp; Google Play Billing:</strong> Certified payment processing for wallet coin top-ups.</li>
+        <li><strong>Google Play Billing:</strong> Payment processing for wallet top-ups in the Android app.</li>
       </ul>
       <p>
-        <strong>Non-Sale Commitment:</strong> FRZE does not sell, rent, lease, or trade personal data to data brokers or third-party advertisers.
+        <strong>Non-Sale Commitment:</strong> Frze does not sell, rent, lease, or trade personal data to data brokers or third-party advertisers.
       </p>
 
       <h2>4. Data Security, Encryption &amp; Retention</h2>
@@ -65,9 +66,9 @@ export default function PrivacyPage() {
         <li><strong>Retention Schedule:</strong> Account data is retained only while your account remains active. Upon deletion, personal profile records, mobile numbers, avatars, and active tokens are permanently purged within 30 days, except statutory GST/tax invoices retained as required by Indian law.</li>
       </ul>
 
-      <h2>5. Strict 18+ Age Policy</h2>
+      <h2>5. Age Eligibility</h2>
       <p>
-        FRZE is exclusively restricted to adults aged 18 and older. We do not knowingly collect personal data from minors under 18. If we identify an account registered by a minor, it is purged immediately. Report concerns to{" "}
+        Frze requires users to be 18+ to book 1-on-1 advice sessions. You must be 18 or older to create an account, and we do not knowingly collect personal data from anyone under 18. If we identify an account registered by a minor, the account and its data are removed immediately. Report concerns to{" "}
         <a href={`mailto:${FRZE_CONFIG.supportEmail}`} className="text-[var(--accent)] underline">
           {FRZE_CONFIG.supportEmail}
         </a>.
@@ -86,7 +87,11 @@ export default function PrivacyPage() {
         You may request access to, correction of, or erasure of your personal data at any time by contacting our Grievance &amp; Data Protection Team at{" "}
         <a href={`mailto:${FRZE_CONFIG.supportEmail}`} className="text-[var(--accent)] underline">
           {FRZE_CONFIG.supportEmail}
-        </a>.
+        </a>{" "}
+        or{" "}
+        <a href={FRZE_CONFIG.supportPhoneHref} className="text-[var(--accent)] underline">
+          {FRZE_CONFIG.supportPhone}
+        </a>. {FRZE_CONFIG.legalEntity} is based in {FRZE_CONFIG.location}.
       </p>
     </LegalLayout>
   );

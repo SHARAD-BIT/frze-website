@@ -33,7 +33,7 @@ export async function POST(req: Request) {
           email: body.email.trim(),
           phone: body.phone?.trim() || "",
           user_type: body.user_type?.trim() || "Website Visitor",
-          subject: body.subject?.trim() || "FRZE Website Enquiry",
+          subject: body.subject?.trim() || "Frze Website Enquiry",
           message: body.message.trim(),
           organisation_name: "FRZE Web",
         },
@@ -41,13 +41,10 @@ export async function POST(req: Request) {
     });
 
     if (!upstream.ok) {
-      const errText = await upstream.text().catch(() => "");
+      console.error("[enquiry] upstream status", upstream.status);
       return NextResponse.json(
-        {
-          ok: false,
-          error: `Backend returned ${upstream.status}. ${errText.slice(0, 120)}`,
-        },
-        { status: upstream.status }
+        { ok: false, error: "We could not send your message just now. Please try again in a few minutes." },
+        { status: 502 }
       );
     }
 
@@ -55,7 +52,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, data });
   } catch {
     return NextResponse.json(
-      { ok: false, error: "Could not reach api.frzeapp.in right now." },
+      { ok: false, error: "We could not send your message just now. Please try again in a few minutes." },
       { status: 502 }
     );
   }

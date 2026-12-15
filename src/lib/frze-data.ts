@@ -1,180 +1,251 @@
 export const FRZE_CONFIG = {
-  brandName: "FRZE",
-  legalEntity: "FRZE Technologies",
+  brandName: "Frze",
+  tagline: "Freeze the moment",
+  description:
+    "Private 1-on-1 advice sessions for dating clarity, breakup recovery and relationship decisions. Speak to a guide on Frze by voice or video and pay by the minute, with no subscription.",
+  legalEntity: "FY Technologies",
   domain: "frzeapp.in",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://frzeapp.in",
   apiUrl: "https://api.frzeapp.in",
   packageId: "com.frze.app",
   shareScheme: "frze://",
-  supportEmail: "support@frzeapp.in",
-  grievanceEmail: "singhsharad095@gmail.com",
+  supportEmail: "frzeapp@gmail.com",
+  grievanceEmail: "frzeapp@gmail.com",
+  supportPhone: "+91 96253 51900",
+  supportPhoneHref: "tel:+919625351900",
   playStoreUrl:
     process.env.NEXT_PUBLIC_PLAY_STORE_URL ||
     "https://play.google.com/store/apps/details?id=com.frze.app",
+  /**
+   * The app is not published on Google Play yet. While this is false, store
+   * buttons read "Coming soon on Google Play" instead of linking to a 404.
+   * Set NEXT_PUBLIC_PLAY_STORE_LIVE=true (or change this line) on launch day.
+   */
+  playStoreLive: process.env.NEXT_PUBLIC_PLAY_STORE_LIVE === "true",
   location: "New Delhi, India",
+  eligibility: "Frze requires users to be 18+ to book 1-on-1 advice sessions.",
 };
 
 export const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/how-it-works", label: "How it Works" },
-  { href: "/join-us", label: "Become a Host" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/join-us", label: "Become a guide" },
   { href: "/safety", label: "Safety" },
-  { href: "/help", label: "Help / FAQ" },
+  { href: "/help", label: "Help" },
   { href: "/blog", label: "Blog" },
-  { href: "/download", label: "Download" },
 ];
 
-export const CALLER_TESTIMONIALS = [
-  {
-    id: "aarav",
-    name: "Aarav M.",
-    city: "Bengaluru",
-    tag: "Audio Call",
-    quote:
-      "I used to overthink late at night with nobody to talk things through. On FRZE I connected with a verified host in 30 seconds and felt genuinely heard—zero awkwardness.",
-  },
-  {
-    id: "ria",
-    name: "Ria S.",
-    city: "Mumbai",
-    tag: "Communication & Clarity",
-    quote:
-      "What I love most is how transparent the coins and ratings are. You choose the topic, preview who is online, and talk privately without sharing your number.",
-  },
-  {
-    id: "kabir",
-    name: "Kabir T.",
-    city: "Delhi NCR",
-    tag: "Video & Chat",
-    quote:
-      "Much better than random chat apps full of bots. Real verified hosts, clean audio quality, and instant block controls if you ever want to switch.",
-  },
-  {
-    id: "meera",
-    name: "Meera K.",
-    city: "Pune",
-    tag: "Daily Check-in",
-    quote:
-      "Sometimes you just want an honest conversation in Hindi or English with someone who actually listens. FRZE became my go-to space after work.",
-  },
-];
+/** Example per-minute rates (₹). The real rate is shown on every profile before a call. */
+export const EXAMPLE_RATES = { voice: 18, video: 30 };
 
-export const HOST_TESTIMONIALS = [
-  {
-    id: "ananya",
-    name: "Ananya V.",
-    city: "Jaipur",
-    tag: "Verified Audio & Video Host",
-    quote:
-      "FRZE Host Hub lets me toggle online whenever I am free. Per-minute coin tracking is crystal clear, and safety moderation actually has our back.",
-  },
-  {
-    id: "rohan",
-    name: "Rohan D.",
-    city: "Hyderabad",
-    tag: "Top Rated Listener",
-    quote:
-      "I started hosting in the evenings for two hours a day. Having an audio intro and topic tags brings callers who genuinely want thoughtful conversations.",
-  },
-  {
-    id: "simran",
-    name: "Simran P.",
-    city: "Chandigarh",
-    tag: "FRZE Host",
-    quote:
-      "Because payments and calls stay completely inside FRZE with one-tap blocking, I never have to share personal contact details to earn safely.",
-  },
-];
-
-export interface FaqCategory {
+export interface Topic {
   id: string;
-  title: string;
-  items: { q: string; a: string }[];
+  /** Label used across the site (same as the app's onboarding). */
+  label: string;
+  /** Short label the app's filter screen uses for the same topic. */
+  filterLabel: string;
+  /** What a session on this topic is usually about. */
+  about: string;
+  /** Questions callers typically bring. */
+  questions: string[];
 }
 
-export const FAQ_CATEGORIES: FaqCategory[] = [
+export const TOPICS: Topic[] = [
   {
-    id: "privacy",
-    title: "Privacy & Confidentiality",
-    items: [
-      {
-        q: "Are my audio or video calls recorded or stored on FRZE?",
-        a: "No. Real-time audio and video streams are relayed securely through encrypted SRTP/DTLS channels via Agora.io and are never recorded or archived by FRZE.",
-      },
-      {
-        q: "Can hosts or other users see my mobile phone number?",
-        a: "Never. Your phone number is used only for secure OTP login and account protection. Inside FRZE, callers and hosts connect via display names and verified handles.",
-      },
-      {
-        q: "Who can register and use FRZE?",
-        a: "FRZE is strictly restricted to adults aged 18 and older. Date-of-birth verification and community moderation enforce this policy across Android and web.",
-      },
-      {
-        q: "How can I permanently delete my FRZE account and data?",
-        a: "You can delete your account instantly inside the app under Profile > Settings > Account Settings > Delete Account, or request web deletion at /delete-account.",
-      },
+    id: "breakup",
+    label: "Moving on from a breakup",
+    filterLabel: "Breakup Recovery",
+    about: "Working out what to do in the weeks after it ends, one practical decision at a time.",
+    questions: [
+      "They texted me again. Do I reply, and what do I say?",
+      "How do I stop checking their profile every day?",
+      "How will I know I am ready to meet someone new?",
     ],
   },
   {
-    id: "verification",
-    title: "Account & Host Verification",
-    items: [
-      {
-        q: "How does FRZE verify hosts before they go live?",
-        a: "Prospective hosts complete OTP verification, submit profile details, select their conversation topics and languages, and pass identity and profile review before appearing in discovery.",
-      },
-      {
-        q: "What login methods does FRZE support?",
-        a: "FRZE supports mobile number OTP login and Google Sign-In, backed by session token rotation across devices.",
-      },
-      {
-        q: "What conversation topics are available on FRZE?",
-        a: "FRZE hosts support peer conversations around communication, confidence, stress relief, career clarity, mindset, and everyday life—strictly moderated and non-dating.",
-      },
+    id: "dating-clarity",
+    label: "Dating clarity",
+    filterLabel: "Dating Advice",
+    about: "Understanding where things stand with someone, and what you actually want from it.",
+    questions: [
+      "We have been seeing each other for months. How do I ask where this is going?",
+      "Are we looking for the same thing?",
+      "Is this a warning sign, or am I being unfair?",
     ],
   },
   {
-    id: "safety",
-    title: "Blocking, Reporting & User Safety",
-    items: [
-      {
-        q: "Does FRZE allow dating, escorting, or paid companionship?",
-        a: "No. FRZE is strictly a peer-conversation and guidance platform—never a dating, matchmaking, or compensated companionship service. Any solicitation of dates, paid romance, or offline meetups results in immediate account termination.",
-      },
-      {
-        q: "How do I block or report someone during or after a call?",
-        a: "Tap the Block or Report icon directly on the active call screen or profile page. Blocking immediately ends the call and prevents any future contact.",
-      },
-      {
-        q: "How quickly does FRZE review safety reports?",
-        a: "Our moderation team reviews flagged reports within a strict 24-hour SLA. Accounts violating our zero-tolerance guidelines face immediate suspension and device-level bans.",
-      },
-      {
-        q: "Can I share my UPI ID, WhatsApp, or Instagram with a host?",
-        a: "No. Sharing personal phone numbers, external messaging handles, bank/UPI details, or sending money outside FRZE is strictly prohibited for your own safety.",
-      },
+    id: "rough-patches",
+    label: "Navigating rough patches",
+    filterLabel: "Relationship Doubts",
+    about: "Getting an outside view when things have been tense for a while.",
+    questions: [
+      "We keep having the same argument. How do we break the loop?",
+      "How do I bring this up without it turning into a fight?",
+      "Is this a phase or a pattern?",
     ],
   },
   {
-    id: "billing",
-    title: "Coins, Payments & Host Payouts",
-    items: [
-      {
-        q: "How does billing work for calls and chats on FRZE?",
-        a: "Callers recharge virtual Coins in their FRZE Wallet and are billed transparently per minute based on the host's rate and call mode (audio, video, or chat).",
-      },
-      {
-        q: "Which payment methods are supported?",
-        a: "Android and web wallet recharges are processed securely through Razorpay (UPI, cards, netbanking) or Google Play Billing.",
-      },
-      {
-        q: "How do FRZE Hosts track earnings and withdraw payouts?",
-        a: "Approved hosts view live per-minute call earnings inside the FRZE Host Hub and receive verified bank payouts subject to identity/KYC verification and applicable tax rules.",
-      },
-      {
-        q: "What is the refund policy for unused Coin packs?",
-        a: "Coin purchases are generally final and non-refundable once credited, except where required by law or handled through Google Play Store refund policies.",
-      },
+    id: "boundaries",
+    label: "Self-worth & boundaries",
+    filterLabel: "Self-Worth & Confidence",
+    about: "Saying what you need clearly, and deciding what you will and will not accept.",
+    questions: [
+      "How do I say no without feeling guilty about it?",
+      "Why do I keep settling for less than I ask for?",
+      "What would a fair boundary look like here?",
     ],
+  },
+  {
+    id: "mixed-signals",
+    label: "Overthinking & mixed signals",
+    filterLabel: "Overthinking & Clarity",
+    about: "Separating what actually happened from what you are guessing.",
+    questions: [
+      "They reply late but are warm in person. What do I make of that?",
+      "Am I reading too much into this?",
+      "What should I ask instead of guessing?",
+    ],
+  },
+  {
+    id: "communication",
+    label: "Communication issues",
+    filterLabel: "Communication Issues",
+    about: "Finding words that get your point across without starting another argument.",
+    questions: [
+      "How do I explain what I need without blaming them?",
+      "They go quiet whenever we talk about it. What can I try?",
+      "How do we disagree fairly?",
+    ],
+  },
+  {
+    id: "long-distance",
+    label: "Long-distance challenges",
+    filterLabel: "Long Distance",
+    about: "Keeping things steady across cities, time zones and different routines.",
+    questions: [
+      "How often should we talk so it does not feel like a duty?",
+      "Our schedules never match. What works for other couples?",
+      "When do we talk about living in the same city?",
+    ],
+  },
+  {
+    id: "trust",
+    label: "Rebuilding trust",
+    filterLabel: "Trust & Boundaries",
+    about: "Deciding whether trust can come back, and what would have to change first.",
+    questions: [
+      "Can trust return after it has been broken?",
+      "What do I need to see before I believe them again?",
+      "How do I stop bringing up the past in every argument?",
+    ],
+  },
+  {
+    id: "marriage",
+    label: "Marriage & partner alignment",
+    filterLabel: "Marriage Advice",
+    about: "Checking that the two of you want the same things before, or after, you commit.",
+    questions: [
+      "Our families expect different things. How do we decide together?",
+      "How do we talk about careers and where we will live?",
+      "How do I know we want the same future?",
+    ],
+  },
+  {
+    id: "first-date",
+    label: "First-date confidence",
+    filterLabel: "First-Date Confidence",
+    about: "Going in prepared, so the nerves do not do the talking.",
+    questions: [
+      "What do I talk about so it does not feel like an interview?",
+      "How do I handle the nerves beforehand?",
+      "How do I say I am interested, or that I am not?",
+    ],
+  },
+];
+
+export const SESSION_GOALS = [
+  "Get honest practical advice",
+  "Make a clear relationship decision",
+  "Improve how I communicate",
+  "Set healthy boundaries",
+  "Build dating confidence",
+  "Gain perspective & move forward",
+];
+
+/** The app's SITUATION filter (first eight are shown by default in the app). */
+export const SITUATIONS = [
+  "Stressed",
+  "Confused",
+  "Anxious",
+  "Overwhelmed",
+  "Demotivated",
+  "Sad",
+  "Reflective",
+  "Hopeful",
+];
+
+export const LANGUAGES = ["Hindi", "English", "Punjabi", "Marathi", "Bengali", "Gujarati", "Tamil", "Telugu"];
+
+export interface SampleGuide {
+  id: string;
+  name: string;
+  initials: string;
+  city: string;
+  tagline: string;
+  bio: string;
+  /** ids from TOPICS */
+  topics: string[];
+  languages: string[];
+  /** two CSS colours for the profile panel (no photos are used on the website) */
+  tint: [string, string];
+}
+
+/**
+ * Sample profiles for the interactive app preview only. They are illustrations,
+ * not real guides, and are labelled as samples wherever they are shown.
+ */
+export const SAMPLE_GUIDES: SampleGuide[] = [
+  {
+    id: "g1",
+    name: "Sample Guide A",
+    initials: "A",
+    city: "Delhi",
+    tagline: "Honest perspective on dating clarity and finding your next step.",
+    bio: "I help callers navigate dating confusion, mixed signals, and relationship stress with calm, practical perspective.",
+    topics: ["dating-clarity", "mixed-signals", "first-date"],
+    languages: ["Hindi", "English"],
+    tint: ["#FF5A5F", "#EC4899"],
+  },
+  {
+    id: "g2",
+    name: "Sample Guide B",
+    initials: "B",
+    city: "Mumbai",
+    tagline: "Clear, grounded guidance for breakup recovery and moving on.",
+    bio: "I give honest second opinions on relationships, breakups, and boundaries, helping you see your situation from a clearer angle.",
+    topics: ["breakup", "boundaries", "trust"],
+    languages: ["Hindi", "English", "Marathi"],
+    tint: ["#5E17EB", "#EC4899"],
+  },
+  {
+    id: "g3",
+    name: "Sample Guide C",
+    initials: "C",
+    city: "Bengaluru",
+    tagline: "Real-world advice on communication, trust, and relationship calls.",
+    bio: "Whether you're healing from a breakup or trying to strengthen your relationship, I offer grounded, respectful advice.",
+    topics: ["communication", "rough-patches", "long-distance"],
+    languages: ["English", "Tamil", "Hindi"],
+    tint: ["#0EA5A0", "#5E17EB"],
+  },
+  {
+    id: "g4",
+    name: "Sample Guide D",
+    initials: "D",
+    city: "Chandigarh",
+    tagline: "Helping you untangle relationship doubts and think clearly.",
+    bio: "I help callers sort through dating, breakup, and relationship confusion with honest, practical perspective.",
+    topics: ["marriage", "rough-patches", "communication"],
+    languages: ["Punjabi", "Hindi", "English"],
+    tint: ["#F59E0B", "#FF5A5F"],
   },
 ];

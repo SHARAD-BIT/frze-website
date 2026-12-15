@@ -1,52 +1,58 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
 :root {
+  /* page */
   --bg: #FFF8F5;
   --surface: #FFFFFF;
-  --surface-elevated: #F4F7FB;
-  --border: #E5E7EB;
+  --surface-elevated: #F7EFEA;
+  --border: #E8DDD6;
   --border-input: #6B7280;
-  --text: #111827;
-  --text-muted: #4B5563;
+  --text: #15131F;
+  --text-muted: #5B5766;
+  /* brand */
   --accent: #C81E4A;
   --on-accent: #FFFFFF;
+  --coral: #FF5A5F;
+  --night: #010228;
+  --on-night: #F7F4FF;
+  --on-night-muted: #A8A5C6;
+  --night-line: rgba(255, 255, 255, 0.14);
+  --amber: #FDAB11;
+  --teal: #0F766E;
   --accent-secondary: #5E17EB;
   --on-accent-secondary: #FFFFFF;
-  --amber: #FDAB11;
-  --on-amber: #09090D;
-  --teal: #0F766E;
-  --on-teal: #FFFFFF;
   --danger: #DC2626;
   --success: #047857;
   --warning: #B45309;
   --brand-gradient: linear-gradient(135deg, #F325B8 0%, #FDAB11 55%, #F93157 100%);
-  --shadow-card: 0 4px 20px rgba(17, 24, 39, 0.06);
-  --shadow-glow: 0 12px 32px -8px rgba(200, 30, 74, 0.25);
-  --shadow-pop: 0 16px 40px rgba(17, 24, 39, 0.12);
+  --shadow-card: 0 1px 2px rgba(21, 19, 31, 0.04), 0 8px 24px rgba(21, 19, 31, 0.05);
+  --shadow-glow: 0 10px 28px -10px rgba(200, 30, 74, 0.45);
+  --shadow-pop: 0 30px 70px -20px rgba(1, 2, 40, 0.45);
 }
 
 [data-theme="dark"] {
   --bg: #09090D;
   --surface: #121218;
-  --surface-elevated: #1A1A24;
+  --surface-elevated: #191922;
   --border: #272736;
   --border-input: #6E6E85;
-  --text: #F8FAFC;
+  --text: #F6F4FB;
   --text-muted: #A1A1B5;
   --accent: #FF5A5F;
   --on-accent: #09090D;
-  --accent-secondary: #5E17EB;
-  --on-accent-secondary: #FFFFFF;
-  --amber: #FDAB11;
-  --on-amber: #09090D;
+  --night: #010228;
   --teal: #2DD4BF;
-  --on-teal: #041012;
   --danger: #F87171;
   --success: #34D399;
   --warning: #FBBF24;
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.25);
-  --shadow-glow: 0 0 36px -8px rgba(255, 90, 95, 0.35);
-  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-glow: 0 10px 30px -10px rgba(255, 90, 95, 0.5);
+  --shadow-pop: 0 30px 70px -20px rgba(0, 0, 0, 0.8);
 }
 
 @layer base {
@@ -59,7 +65,7 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -68,64 +74,77 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
-}
 
-.frze-gradient-text {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.frze-gradient-bg {
-  background: var(--brand-gradient);
-}
-
-.frze-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-}
-
-.frze-card-elevated {
-  background-color: var(--surface-elevated);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-@keyframes pulse-dot {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(1.25);
+  ::selection {
+    background: var(--coral);
+    color: #fff;
   }
 }
 
-.animate-pulse-dot {
-  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* ---------- Type ---------- */
+/* Headlines are set in the display serif. Emphasis is an italic word in the accent colour (use <em>). */
+.h-display,
+.h-section,
+.h-sub {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
 }
+.h-display { font-size: clamp(3rem, 8.2vw, 6.75rem); line-height: 0.95; letter-spacing: -0.035em; }
+.h-section { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.04; }
+.h-sub { font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.15; }
+.h-display em,
+.h-section em,
+.h-sub em { font-style: italic; color: var(--accent); }
+.on-night .h-display,
+.on-night .h-section,
+.on-night .h-sub,
+.on-night.h-section { color: var(--on-night); }
+.on-night em { color: var(--coral) !important; }
 
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
+.on-night .lead { color: var(--on-night-muted); }
+
+/* ---------- Layout ---------- */
+.wrap { margin-inline: auto; width: 100%; max-width: 76rem; padding-inline: 1.25rem; }
+@media (min-width: 640px) { .wrap { padding-inline: 2rem; } }
+.section { padding-block: clamp(4rem, 9vw, 7.5rem); }
+.rule { border-top: 1px solid var(--border); }
+
+/* Dark brand band (the navy from the app icon). Put .on-night on the section. */
+.on-night { background: var(--night); color: var(--on-night); }
+.on-night .rule,
+.on-night .rule-x { border-color: var(--night-line); }
+
+/* Underlined text link with an arrow that nudges on hover */
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600;
+  color: var(--text); border-bottom: 1.5px solid currentColor; padding-bottom: 2px;
+  transition: color 0.15s, gap 0.15s;
 }
+.link-arrow:hover { color: var(--accent); gap: 0.65rem; }
+.on-night .link-arrow { color: var(--on-night); }
+.on-night .link-arrow:hover { color: var(--coral); }
 
-.animate-marquee {
-  animation: marquee-scroll 26s linear infinite;
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ---------- Motion ---------- */
+@keyframes call-ring { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.9); opacity: 0; } }
+.call-ring { animation: call-ring 2.4s ease-out infinite; }
+
+@keyframes blink-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.blink-soft { animation: blink-soft 1.4s ease-in-out infinite; }
+
+@keyframes sheet-up { from { transform: translateY(18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.sheet-up { animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 0.25s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .call-ring, .blink-soft, .sheet-up, .fade-in { animation: none; }
 }

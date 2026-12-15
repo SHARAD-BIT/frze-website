@@ -1,60 +1,73 @@
 import type { Metadata } from "next";
 import React from "react";
-import { Download, Mail, ShieldCheck } from "lucide-react";
-import { FAQ_CATEGORIES, FRZE_CONFIG } from "@/lib/frze-data";
-import { Badge, Button } from "@/components/ui/Primitives";
-import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { FRZE_CONFIG } from "@/lib/frze-data";
+import { FAQ_CATEGORIES } from "@/lib/faq-data";
+import { ArrowLink } from "@/components/ui/Primitives";
+import { FaqSearch } from "@/components/sections/FaqAccordion";
+import { GetAppBand } from "@/components/sections/GetAppBand";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/help" },
-  title: "Help & FAQ",
+  title: "Help and FAQ",
   description:
-    "Frequently asked questions about FRZE privacy, host verification, safety controls, coin billing, and account deletion.",
+    "Answers about Frze advice sessions: topics, per-minute rates, the wallet and refunds, privacy, reporting and blocking, becoming a guide, and your account.",
 };
 
 export default function HelpPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
-      <div className="text-center space-y-4">
-        <Badge tone="accent">Help Center</Badge>
-        <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-          Safety, Privacy &amp; <span className="frze-gradient-text">Support FAQ</span>
-        </h1>
-        <p className="mx-auto max-w-2xl text-base text-[var(--text-muted)]">
-          Quick answers on how FRZE works, how calls stay private, and how wallet coins and host payouts operate.
-        </p>
-      </div>
-
-      <FaqAccordion categories={FAQ_CATEGORIES} />
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="frze-card rounded-3xl p-6 space-y-3 text-center">
-          <Download className="mx-auto h-6 w-6 text-[var(--accent)]" />
-          <h3 className="text-base font-bold text-[var(--text)]">Download FRZE</h3>
-          <p className="text-xs text-[var(--text-muted)]">Get the latest Android build on Google Play.</p>
-          <Button href="/download" variant="outline" size="sm" className="w-full">
-            Get the App
-          </Button>
+    <div>
+      <section className="wrap pb-12 pt-14 sm:pt-20 lg:pb-16">
+        <div className="grid gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
+          <h1 className="h-display lg:col-span-7">
+            Help and <em>answers</em>
+          </h1>
+          <p className="lead lg:col-span-5">
+            Search the questions below, or pick a subject. If yours is not covered, write to us and we will reply by
+            email.
+          </p>
         </div>
+      </section>
 
-        <div className="frze-card rounded-3xl p-6 space-y-3 text-center">
-          <ShieldCheck className="mx-auto h-6 w-6 text-[var(--teal)]" />
-          <h3 className="text-base font-bold text-[var(--text)]">Safety Center</h3>
-          <p className="text-xs text-[var(--text-muted)]">Review moderation rules &amp; privacy.</p>
-          <Button href="/safety" variant="outline" size="sm" className="w-full">
-            View Safety Policy
-          </Button>
-        </div>
+      <section className="wrap pb-16 lg:pb-24">
+        <FaqSearch categories={FAQ_CATEGORIES} />
+      </section>
 
-        <div className="frze-card rounded-3xl p-6 space-y-3 text-center">
-          <Mail className="mx-auto h-6 w-6 text-[var(--amber)]" />
-          <h3 className="text-base font-bold text-[var(--text)]">Still Need Help?</h3>
-          <p className="text-xs text-[var(--text-muted)]">{FRZE_CONFIG.supportEmail}</p>
-          <Button href="/contact" variant="primary" size="sm" className="w-full">
-            Contact Us
-          </Button>
+      <section className="border-t border-[var(--border)]">
+        <div className="wrap grid gap-x-10 gap-y-8 py-14 lg:grid-cols-12 lg:py-20">
+          <div className="lg:col-span-4">
+            <h2 className="h-sub">Reach the Frze team</h2>
+            <p className="mt-3 leading-relaxed text-[var(--text-muted)]">
+              For anything the answers above do not cover.
+            </p>
+          </div>
+          <dl className="grid lg:col-span-8 sm:grid-cols-3">
+            <div className="border-t border-[var(--border)] py-5 sm:pr-6">
+              <dt className="text-sm text-[var(--text-muted)]">Email</dt>
+              <dd className="mt-1.5 break-words font-semibold">
+                <a href={`mailto:${FRZE_CONFIG.supportEmail}`} className="hover:text-[var(--accent)]">
+                  {FRZE_CONFIG.supportEmail}
+                </a>
+              </dd>
+            </div>
+            <div className="border-t border-[var(--border)] py-5 sm:pr-6">
+              <dt className="text-sm text-[var(--text-muted)]">Phone</dt>
+              <dd className="mt-1.5 font-semibold">
+                <a href={FRZE_CONFIG.supportPhoneHref} className="whitespace-nowrap hover:text-[var(--accent)]">
+                  {FRZE_CONFIG.supportPhone}
+                </a>
+              </dd>
+            </div>
+            <div className="border-t border-[var(--border)] py-5">
+              <dt className="text-sm text-[var(--text-muted)]">Contact form</dt>
+              <dd className="mt-1.5">
+                <ArrowLink href="/contact">Write to us</ArrowLink>
+              </dd>
+            </div>
+          </dl>
         </div>
-      </div>
+      </section>
+
+      <GetAppBand />
     </div>
   );
 }

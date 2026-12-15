@@ -1,26 +1,26 @@
+import type { Metadata } from "next";
 import React from "react";
-import { Button } from "@/components/ui/Primitives";
+import { ArrowLink, Button } from "@/components/ui/Primitives";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+};
 
 export default function NotFoundPage() {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-28 text-center space-y-5">
-      <p className="text-sm font-extrabold uppercase tracking-widest text-[var(--accent)]">
-        404 • Page Not Found
-      </p>
-      <h1 className="text-4xl font-extrabold text-[var(--text)]">
-        This page doesn&apos;t exist on FRZE
-      </h1>
-      <p className="text-base text-[var(--text-muted)]">
-        Head back to the FRZE home page or download the app to connect with verified hosts.
-      </p>
-      <div className="flex gap-3 pt-2">
-        <Button href="/" variant="primary" size="md">
-          Go Home
-        </Button>
-        <Button href="/download" variant="outline" size="md">
-          Download App
-        </Button>
+    <section className="wrap section">
+      <div className="max-w-2xl">
+        <h1 className="h-section">
+          This page does not <em>exist</em>
+        </h1>
+        <p className="lead mt-5">The link may be out of date, or the address may have a typing mistake in it.</p>
+        <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <Button href="/" variant="primary" size="lg">
+            Go to the home page
+          </Button>
+          <ArrowLink href="/help">Go to Help</ArrowLink>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

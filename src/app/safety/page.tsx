@@ -1,154 +1,250 @@
 import type { Metadata } from "next";
 import React from "react";
-import {
-  AlertTriangle,
-  Ban,
-  CheckCircle2,
-  Lock,
-  Mail,
-  ShieldAlert,
-  ShieldCheck,
-  UserCheck,
-} from "lucide-react";
+import { Flag, MoreVertical } from "lucide-react";
 import { FRZE_CONFIG } from "@/lib/frze-data";
-import { Badge, Button, SectionHeading } from "@/components/ui/Primitives";
+import { ArrowLink, Button } from "@/components/ui/Primitives";
+import { GetAppBand } from "@/components/sections/GetAppBand";
+import { SafetyControls } from "@/components/sections/SafetyControls";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/safety" },
-  title: "Safety & Trust",
+  title: "Safety and reporting",
   description:
-    "Learn how FRZE protects callers and hosts with identity checks, unrecorded SRTP/DTLS calls, 24-hour moderation, and strict anti-off-platform payment rules.",
+    "How Frze keeps 1-on-1 advice sessions safe: guides are reviewed before they appear, calls are not recorded, and report and block are on every call screen. Try the controls on this page.",
 };
 
-const PROHIBITED_ITEMS = [
-  "Compensated dating, sugar arrangements, or paid romantic companionship",
-  "In-person meetup solicitation, escorting, or offline dating requests",
-  "Personal phone numbers or WhatsApp / Telegram contacts",
-  "Email addresses or personal social media handles",
-  "Home, college, or workplace addresses",
-  "UPI IDs, QR codes, or bank account details",
-  "Passwords, OTPs, or payment verification codes",
-  "Government ID photos or Aadhaar / PAN documents in chat",
-  "Any off-platform money transfers or external payment links",
-  "Unauthorized screen recording or call screenshots",
+const CHECKED = [
+  {
+    point: "Guides apply inside the app.",
+    detail: "Nobody can list themselves. A person who wants to give advice on Frze has to apply first.",
+  },
+  {
+    point: "Each profile is reviewed and approved before it appears.",
+    detail: "Until a profile is approved, callers cannot see it or call it.",
+  },
+  {
+    point: "The profile tells you what to expect before you call.",
+    detail:
+      "It shows the guide's advice style, topics and languages, and the rate per minute for voice and for video.",
+  },
 ];
+
+const PRIVATE = [
+  {
+    point: "Calls are not recorded.",
+    detail: "This is true for voice sessions and for video sessions.",
+  },
+  {
+    point: "Your phone number is never shown to a guide.",
+    detail: "Sharing contact details in a session is against the rules too, for callers and for guides.",
+  },
+  {
+    point: "A session is 1-on-1.",
+    detail: "One caller and one guide, on a voice or video call inside the app.",
+  },
+];
+
+const NEVER_ALLOWED = [
+  {
+    rule: "Flirting or romantic companionship",
+    note: "Frze is for advice about dating and relationships. It is not a dating, matchmaking or companionship service.",
+  },
+  {
+    rule: "Arranging to meet offline",
+    note: "Sessions happen on a voice or video call in the app, and nowhere else.",
+  },
+  {
+    rule: "Sharing phone numbers, social handles or payment details",
+    note: "This applies in a call and on a profile.",
+  },
+  {
+    rule: "Paying outside the app",
+    note: "A session is paid for by the minute from the in-app wallet. Nobody should ask you to pay another way.",
+  },
+  {
+    rule: "Sexual content or nudity",
+    note: "Not in a voice session, not in a video session, and not on a profile.",
+  },
+  {
+    rule: "Medical, legal or financial advice",
+    note: "Guides give perspective on dating and relationships only.",
+  },
+  {
+    rule: "Anyone under 18",
+    note: FRZE_CONFIG.eligibility,
+  },
+];
+
+/** A small copy of a round control from the app's own screens. */
+function AppControl({ children }: { children: React.ReactNode }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1d1d27] text-white ring-1 ring-white/15"
+    >
+      {children}
+    </span>
+  );
+}
+
+function Points({ items }: { items: { point: string; detail: string }[] }) {
+  return (
+    <ul className="border-b border-[var(--border)]">
+      {items.map((item) => (
+        <li key={item.point} className="border-t border-[var(--border)] py-5">
+          <p className="text-lg font-semibold text-[var(--text)]">{item.point}</p>
+          <p className="mt-1.5 leading-relaxed text-[var(--text-muted)]">{item.detail}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function SafetyPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center">
-        <div className="mx-auto max-w-3xl space-y-5">
-          <Badge tone="teal">Zero-Tolerance Safety</Badge>
-          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-            Your Safety, <span className="frze-gradient-text">Our Priority</span>
+      <section className="wrap pb-12 pt-14 sm:pt-20 lg:pb-16">
+        <div className="grid gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
+          <h1 className="h-display lg:col-span-8">
+            How Frze keeps advice sessions <em>safe</em>
           </h1>
-          <p className="text-base text-[var(--text-muted)] sm:text-lg">
-            FRZE is strictly an 18+ community designed for respectful, private conversations. Every call and profile is backed by real-time moderation and one-tap user controls.
+          <p className="lead lg:col-span-4">
+            Guides are reviewed before they appear. Calls are not recorded. Report and block are on the call screen
+            itself, and you can try them below.
           </p>
-          <div className="pt-2 flex flex-wrap justify-center gap-3">
-            <Button href={`mailto:${FRZE_CONFIG.supportEmail}?subject=Safety%20Escalation`} external variant="primary" size="md">
-              <Mail className="h-4 w-4" />
-              Contact Safety Team
-            </Button>
-            <Button href="/community-guidelines" variant="outline" size="md">
-              Community Guidelines
-            </Button>
-          </div>
         </div>
       </section>
 
-      {/* 3 Pillars */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="frze-card rounded-3xl p-7 space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--teal)]/15 text-[var(--teal)]">
-              <UserCheck className="h-6 w-6" />
-            </div>
-            <h2 className="text-xl font-bold text-[var(--text)]">1. Verified Community</h2>
-            <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-              Host profiles undergo manual review and verification before appearing in discovery. Automated and human checks keep bots and impersonators off FRZE.
-            </p>
-            <div className="rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] p-3.5 flex items-center gap-2.5 text-xs font-semibold text-[var(--teal)]">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
-              Host approval &amp; 18+ age verification enforced
+      {/* The real in-call controls, working */}
+      <section className="border-t border-[var(--border)]">
+        <div className="wrap section">
+          <SafetyControls />
+        </div>
+      </section>
+
+      {/* Before a guide appears / what stays private */}
+      <section className="border-t border-[var(--border)]">
+        <div className="wrap section space-y-16 lg:space-y-24">
+          <div className="grid gap-x-10 gap-y-8 lg:grid-cols-12">
+            <h2 className="h-section lg:col-span-5">What is checked before a guide appears</h2>
+            <div className="lg:col-span-6 lg:col-start-7">
+              <Points items={CHECKED} />
             </div>
           </div>
-
-          <div className="frze-card rounded-3xl p-7 space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-secondary)]/15 text-[var(--accent-secondary)]">
-              <Lock className="h-6 w-6" />
-            </div>
-            <h2 className="text-xl font-bold text-[var(--text)]">2. Encrypted &amp; Unrecorded</h2>
-            <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-              Live audio and video streams are relayed over encrypted SRTP/DTLS connections via Agora.io. FRZE does not record or archive your live calls.
-            </p>
-            <div className="rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] p-3.5 flex items-center gap-2.5 text-xs font-semibold text-[var(--text)]">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)]" />
-              Phone numbers never exposed to callers or hosts
-            </div>
-          </div>
-
-          <div className="frze-card rounded-3xl p-7 space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent)]/15 text-[var(--accent)]">
-              <ShieldAlert className="h-6 w-6" />
-            </div>
-            <h2 className="text-xl font-bold text-[var(--text)]">3. Instant Block &amp; 24h SLA</h2>
-            <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-              Tap Block on any active call or profile to disconnect immediately and prevent future contact. All safety reports are reviewed within 24 hours.
-            </p>
-            <div className="rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] p-3.5 flex items-center gap-2.5 text-xs font-semibold text-[var(--danger)]">
-              <Ban className="h-4 w-4 shrink-0" />
-              Zero tolerance for harassment or explicit abuse
+          <div className="grid gap-x-10 gap-y-8 lg:grid-cols-12">
+            <h2 className="h-section lg:col-span-5">What stays private</h2>
+            <div className="lg:col-span-6 lg:col-start-7">
+              <Points items={PRIVATE} />
+              <ArrowLink href="/privacy" className="mt-7">
+                Read the Privacy Policy
+              </ArrowLink>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Prohibited PII & Off-Platform Payments */}
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="frze-card rounded-[32px] border-[var(--danger)]/40 p-8 sm:p-10 space-y-6">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-1 h-6 w-6 shrink-0 text-[var(--warning)]" />
-            <div>
-              <h2 className="text-2xl font-extrabold text-[var(--text)]">
-                Never Share Personal Info or Pay Outside FRZE
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-                To keep every caller and host safe from fraud or harassment, never share private contact details or send money outside the official FRZE Wallet (Razorpay / Google Play).
-              </p>
-            </div>
+      {/* Never allowed */}
+      <section className="on-night">
+        <div className="wrap section grid gap-x-10 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="h-section">
+              Never allowed on <em>Frze</em>
+            </h2>
+            <p className="lead mt-5">
+              These rules are the same for callers and for guides. If you see any of them broken, report it.
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {PROHIBITED_ITEMS.map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 text-sm text-[var(--text)]"
+          <ol className="border-b border-[var(--night-line)] lg:col-span-7 lg:col-start-6">
+            {NEVER_ALLOWED.map((item, i) => (
+              <li
+                key={item.rule}
+                className="grid grid-cols-[2rem_1fr] gap-x-4 border-t border-[var(--night-line)] py-5 sm:grid-cols-[3rem_1fr]"
               >
-                <Ban className="h-4 w-4 shrink-0 text-[var(--danger)]" />
-                <span>{item}</span>
-              </div>
+                <span
+                  aria-hidden="true"
+                  className="font-[family-name:var(--font-display)] text-xl leading-7 tabular-nums text-[var(--coral)]"
+                >
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="text-lg font-semibold leading-7">{item.rule}</p>
+                  <p className="mt-1 leading-relaxed text-[var(--on-night-muted)]">{item.note}</p>
+                </div>
+              </li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* How to report */}
+      <section>
+        <div className="wrap section grid gap-x-10 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="h-section">Three ways to report a problem</h2>
+            <p className="lead mt-5">Whichever you use, reports are reviewed within 24 hours.</p>
+            <Button href="/contact?type=Safety%20%26%20Moderation" variant="primary" size="lg" className="mt-8">
+              Send a report from this website
+            </Button>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            <ul className="border-b border-[var(--border)]">
+              <li className="flex gap-4 border-t border-[var(--border)] py-6">
+                <AppControl>
+                  <Flag className="h-4 w-4" />
+                </AppControl>
+                <div>
+                  <h3 className="text-lg font-semibold text-[var(--text)]">In the call</h3>
+                  <p className="mt-1.5 leading-relaxed text-[var(--text-muted)]">
+                    Tap the flag at the top right of the call screen, then choose Report this call or Block. Either
+                    one ends the call straight away.
+                  </p>
+                </div>
+              </li>
+              <li className="flex gap-4 border-t border-[var(--border)] py-6">
+                <AppControl>
+                  <MoreVertical className="h-4 w-4" />
+                </AppControl>
+                <div>
+                  <h3 className="text-lg font-semibold text-[var(--text)]">From a profile</h3>
+                  <p className="mt-1.5 leading-relaxed text-[var(--text-muted)]">
+                    Open the three-dot menu at the top right of the profile and choose to report or block. You can
+                    do this before a call or after one.
+                  </p>
+                </div>
+              </li>
+              <li className="border-t border-[var(--border)] py-6 pl-14">
+                <h3 className="text-lg font-semibold text-[var(--text)]">By email or phone</h3>
+                <p className="mt-1.5 leading-relaxed text-[var(--text-muted)]">
+                  Write to{" "}
+                  <a
+                    href={`mailto:${FRZE_CONFIG.supportEmail}`}
+                    className="font-semibold text-[var(--text)] underline underline-offset-4 hover:text-[var(--accent)]"
+                  >
+                    {FRZE_CONFIG.supportEmail}
+                  </a>{" "}
+                  or call{" "}
+                  <a
+                    href={FRZE_CONFIG.supportPhoneHref}
+                    className="whitespace-nowrap font-semibold text-[var(--text)] underline underline-offset-4 hover:text-[var(--accent)]"
+                  >
+                    {FRZE_CONFIG.supportPhone}
+                  </a>
+                  . Say who the report is about and when the call took place.
+                </p>
+              </li>
+            </ul>
+
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+              <ArrowLink href="/community-guidelines">Community Guidelines</ArrowLink>
+              <ArrowLink href="/privacy">Privacy Policy</ArrowLink>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Bottom Banner */}
-      <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 lg:px-8 text-center">
-        <SectionHeading
-          title="Need Urgent Moderation Help?"
-          subtitle="Email our Trust & Safety team anytime or review our full Privacy Policy."
-        />
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button href="/contact?type=Safety%20%26%20Moderation" variant="primary" size="md">
-            Report an Issue
-          </Button>
-          <Button href="/privacy" variant="outline" size="md">
-            Read Privacy Policy
-          </Button>
-        </div>
-      </section>
+      <GetAppBand />
     </div>
   );
 }
