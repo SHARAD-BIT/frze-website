@@ -80,6 +80,7 @@ jobs:
               "${SERVER_USER}@${SERVER_IP}" "
             set -e
             mkdir -p \"${APP_DIR}\"
+            rm -rf \"${APP_DIR}/src\" \"${APP_DIR}/public\" \"${APP_DIR}/tsconfig.tsbuildinfo\"
             tar -xzf /tmp/frze-website-update.tar.gz -C \"${APP_DIR}\"
             rm -f /tmp/frze-website-update.tar.gz
 
