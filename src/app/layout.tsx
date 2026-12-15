@@ -29,6 +29,33 @@ const fraunces = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
+// The rupee sign is in a separate file for both typefaces. These load only where a ₹ is shown.
+const poppinsRupee = localFont({
+  src: [
+    { path: "./fonts/poppins-ext-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-ext-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/poppins-ext-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/poppins-ext-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/poppins-ext-800.woff2", weight: "800", style: "normal" },
+  ],
+  variable: "--font-poppins-rupee",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+20B9" }],
+});
+const frauncesRupee = localFont({
+  src: [
+    { path: "./fonts/fraunces-ext.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/fraunces-ext-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-fraunces-rupee",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+20B9" }],
+});
+
 export const metadata: Metadata = {
   title: {
     default: `Frze — ${FRZE_CONFIG.tagline} | 1-on-1 relationship advice sessions`,
@@ -50,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light" className={`${poppins.variable} ${fraunces.variable}`}>
+    <html lang="en" data-theme="light" className={`${poppins.variable} ${poppinsRupee.variable} ${fraunces.variable} ${frauncesRupee.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
           <Navbar />

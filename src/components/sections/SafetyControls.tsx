@@ -26,7 +26,7 @@ const CONTROLS: Control[] = [
   {
     id: "call",
     title: "During a call: the flag",
-    body: "The flag sits at the top right of the call screen for the whole session. Tap it and a sheet headed “SOMETHING WRONG?” opens with two choices.",
+    body: "The flag sits at the top right of the call screen for the whole session. Tap it and a panel headed “SOMETHING WRONG?” opens with two choices.",
     strings: [
       { term: "Report this call", detail: "Ends the call and sends it for review" },
       { term: "Block (the guide's name)", detail: "Ends the call and stops them contacting you" },
@@ -37,7 +37,7 @@ const CONTROLS: Control[] = [
   {
     id: "discover",
     title: "Before a call: the reminder",
-    body: "Tap Call Now on any profile and the app shows this first. The call starts only when you press Start.",
+    body: "Tap the voice or video rate on a profile, or the heart on the home screen, and the app shows this first. The call starts only when you press Start.",
     strings: [
       {
         term: "Before you connect",
@@ -45,14 +45,14 @@ const CONTROLS: Control[] = [
           "Keep conversations in the app. For your safety, please don't share personal contact details or arrange to meet offline.",
       },
     ],
-    action: "Open the list of guides",
+    action: "Open the home screen",
     icon: PhoneCall,
   },
   {
     id: "profile",
     title: "On a profile: the menu",
     body: "You do not need to be in a call. The three-dot menu at the top right of a guide's profile has the same two controls.",
-    strings: [{ term: "Report this profile" }, { term: "Block this guide" }],
+    strings: [{ term: "Report this User" }, { term: "Block this Expert" }],
     action: "Open a sample profile",
     icon: MoreVertical,
   },
@@ -71,8 +71,8 @@ function nextStep(active: ControlId, screen: DemoScreen): string {
       return "Tap the three-dot button at the top right of the profile.";
     case "discover":
       if (active === "call") return "That call has ended. Press “Open the call screen” to start it again.";
-      if (active === "profile") return "Tap a sample profile to open it again, or tap Call Now to see the reminder.";
-      return "Tap Call Now on any sample profile to see the reminder.";
+      if (active === "profile") return "Swipe the card right to open a profile again, or tap the heart to see the reminder.";
+      return "Tap the green heart to start a voice call and see the reminder.";
     default:
       return "Use the three buttons in the list to go back to a safety control.";
   }

@@ -162,6 +162,8 @@ export const TOPICS: Topic[] = [
   },
 ];
 
+export const topicById = (id: string) => TOPICS.find((t) => t.id === id);
+
 export const SESSION_GOALS = [
   "Get honest practical advice",
   "Make a clear relationship decision",
@@ -195,8 +197,8 @@ export interface SampleGuide {
   /** ids from TOPICS */
   topics: string[];
   languages: string[];
-  /** two CSS colours for the profile panel (no photos are used on the website) */
-  tint: [string, string];
+  /** A painted, blurred stand-in. Sample guides are not people, so no real photo is used. */
+  photo: string;
 }
 
 /**
@@ -213,7 +215,7 @@ export const SAMPLE_GUIDES: SampleGuide[] = [
     bio: "I help callers navigate dating confusion, mixed signals, and relationship stress with calm, practical perspective.",
     topics: ["dating-clarity", "mixed-signals", "first-date"],
     languages: ["Hindi", "English"],
-    tint: ["#FF5A5F", "#EC4899"],
+    photo: "/app/guide-a.webp",
   },
   {
     id: "g2",
@@ -224,7 +226,7 @@ export const SAMPLE_GUIDES: SampleGuide[] = [
     bio: "I give honest second opinions on relationships, breakups, and boundaries, helping you see your situation from a clearer angle.",
     topics: ["breakup", "boundaries", "trust"],
     languages: ["Hindi", "English", "Marathi"],
-    tint: ["#5E17EB", "#EC4899"],
+    photo: "/app/guide-b.webp",
   },
   {
     id: "g3",
@@ -235,7 +237,7 @@ export const SAMPLE_GUIDES: SampleGuide[] = [
     bio: "Whether you're healing from a breakup or trying to strengthen your relationship, I offer grounded, respectful advice.",
     topics: ["communication", "rough-patches", "long-distance"],
     languages: ["English", "Tamil", "Hindi"],
-    tint: ["#0EA5A0", "#5E17EB"],
+    photo: "/app/guide-c.webp",
   },
   {
     id: "g4",
@@ -246,6 +248,6 @@ export const SAMPLE_GUIDES: SampleGuide[] = [
     bio: "I help callers sort through dating, breakup, and relationship confusion with honest, practical perspective.",
     topics: ["marriage", "rough-patches", "communication"],
     languages: ["Punjabi", "Hindi", "English"],
-    tint: ["#F59E0B", "#FF5A5F"],
+    photo: "/app/guide-d.webp",
   },
 ];

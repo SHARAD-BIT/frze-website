@@ -33,11 +33,11 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         q: "What can I get advice on?",
-        a: `Sessions cover these topics: ${topicList}. You choose the topic first, and the app shows guides who focus on it.`,
+        a: `Sessions cover these topics: ${topicList}. Set the topic in the app's filters to see only the guides who focus on it.`,
       },
       {
         q: "How do I choose a guide?",
-        a: "Browse by what you need help with, see each person's focus and rate, then call by voice or video. Every profile lists the guide's advice style, topics and languages. If you would rather not pick, Talk Now will match you with an available guide for your topic.",
+        a: "Browse by what you need help with, see each person's focus and rate, then call by voice or video. Every profile lists the guide's advice style, topics and languages.",
       },
       {
         q: "Do guides give medical, legal or financial advice?",

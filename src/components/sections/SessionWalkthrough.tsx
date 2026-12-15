@@ -20,15 +20,15 @@ interface Step {
 const STEPS: Step[] = [
   {
     screen: "discover",
-    title: "Say what you need help with",
-    body: "The home screen has a row of topics across the top. Tap one to see the guides who cover it, or open Filters to narrow the list by your situation, the language you want to speak and the topic.",
-    hint: "On the phone: tap a topic, or the sliders icon at the top for Filters.",
+    title: "Find a guide for your topic",
+    body: "The home screen shows one guide at a time, with the line that sums up their advice and the topics they cover. Open Filters to see only the guides who match your situation, your language and the topic you want to talk about.",
+    hint: "On the phone: swipe the card left for the next guide, or tap the sliders icon at the top left for Filters.",
   },
   {
     screen: "profile",
     title: "Read the guide's profile",
     body: "A profile shows the guide's advice style, the topics they cover and the languages they speak. The per-minute rate for voice and the rate for video are on the two call buttons, so you see the price before you call.",
-    hint: "On the phone: scroll the profile, or tap a rate to start a call. The profiles here are samples.",
+    hint: "On the phone: scroll the profile up, or tap a rate to start a call. The profiles here are samples.",
   },
   {
     screen: "call",
@@ -46,12 +46,13 @@ const STEPS: Step[] = [
     screen: "wallet",
     title: "Your wallet",
     body: "Sessions are paid from a wallet in the app. Add money, and you pay by the minute from that balance at the rate shown on the guide's profile.",
-    hint: "On the phone: choose an amount and tap Add money. No payment is taken here.",
+    hint: "On the phone: tap Add money and choose an amount. No payment is taken here.",
   },
 ];
 
-/** The Filters screen belongs to step 1; every other screen has its own step. */
-const stepForScreen = (screen: DemoScreen) => Math.max(0, STEPS.findIndex((s) => s.screen === screen));
+/** Screens without a step of their own count towards the step they belong to; the other tabs change nothing. */
+const PART_OF: Partial<Record<DemoScreen, DemoScreen>> = { filter: "discover", topup: "wallet" };
+const stepForScreen = (screen: DemoScreen) => STEPS.findIndex((s) => s.screen === (PART_OF[screen] ?? screen));
 
 const NUMERAL = "font-[family-name:var(--font-display)] tabular-nums transition-colors";
 
@@ -166,7 +167,10 @@ export function SessionWalkthrough({ className = "" }: { className?: string }) {
             key={run}
             startAt={current.screen}
             caption={false}
-            onScreen={(screen) => setActive(stepForScreen(screen))}
+            onScreen={(screen) => {
+              const step = stepForScreen(screen);
+              if (step >= 0) setActive(step);
+            }}
           />
           <p className="mx-auto mt-4 max-w-[300px] text-center text-xs leading-relaxed text-[var(--text-muted)]">
             Working preview with sample profiles. No real call is placed and no payment is taken.

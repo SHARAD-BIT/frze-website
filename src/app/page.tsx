@@ -148,7 +148,7 @@ export default function HomePage() {
                 Start with what is <em>going on</em>
               </>
             }
-            lead="In the app you choose a topic first, then a guide who covers it. These are the ten topics, with the kind of questions people bring."
+            lead="In the app you can filter guides by topic. These are the ten topics, with the kind of questions people bring."
           />
           <div className="mt-12">
             <TopicExplorer />
