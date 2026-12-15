@@ -33,7 +33,7 @@ export default function DeleteAccountPage() {
         <a href={`mailto:${FRZE_CONFIG.supportEmail}?subject=Frze%20Account%20Deletion%20Request`} className="text-[var(--accent)] underline">
           {FRZE_CONFIG.supportEmail}
         </a>{" "}
-        with your registered mobile number (with country code, e.g. +91...) and display name, or submit an enquiry directly on our{" "}
+        with your Google Sign-In email address and display name, or submit an enquiry directly on our{" "}
         <a href="/contact?type=Account%20Deletion" className="text-[var(--accent)] underline">
           Contact page
         </a>.
@@ -48,7 +48,7 @@ export default function DeleteAccountPage() {
       <h2>What Data Is Deleted vs. Retained</h2>
       <ul>
         <li>
-          <strong>Deleted within 30 days:</strong> Profile name, mobile number, email, avatar, bio, call history metadata, and all sign-in and session tokens.
+          <strong>Deleted within 30 days:</strong> Profile name, email address, profile photo, bio, user-generated content, call history metadata, and all sign-in and session tokens.
         </li>
         <li>
           <strong>Retained strictly for legal compliance:</strong> Statutory GST/tax invoices and payment receipts as required by Indian tax law.

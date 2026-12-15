@@ -21,13 +21,19 @@ export default function PrivacyPage() {
       <h2>1. Information We Collect</h2>
       <ul>
         <li>
-          <strong>Account &amp; Authentication Data:</strong> Mobile phone number (required for secure OTP verification), user-defined display name, optional profile picture, age/date of birth (to confirm you are 18 or older), and bio.
+          <strong>Account &amp; Google Sign-In Data:</strong> The app uses Google Sign-In for account authentication. We collect your name, email address, and profile photo from your Google account, along with any display name, age/date of birth (to confirm you are 18 or older), and bio you provide in your profile.
         </li>
         <li>
-          <strong>Real-Time Communications &amp; Telemetry:</strong> Real-time voice and video call streams are relayed via secured media relay nodes. <strong>We do NOT record, monitor, or store the contents of your live voice or video calls.</strong> We collect ephemeral session metadata including call duration, timestamps, connection quality diagnostics, and completion status.
+          <strong>Location Data:</strong> Approximate and, where permitted, precise location data (<code>ACCESS_COARSE_LOCATION</code> and <code>ACCESS_FINE_LOCATION</code>), collected only with your permission to fill in your state and district.
         </li>
         <li>
-          <strong>Device &amp; Diagnostics Data:</strong> Device model, OS version, unique device identifier, IP address, network carrier, and anonymized crash logs.
+          <strong>User-Generated Content:</strong> Chat messages and chat photos, profile photos, voice and video intros, and 24-hour tips/statuses that you create or share in the app. This content is stored on our servers and may be reviewed for safety and Community Guidelines enforcement.
+        </li>
+        <li>
+          <strong>Real-Time Communications &amp; Telemetry:</strong> Real-time voice and video call streams are relayed via secured media relay nodes. <strong>We do NOT record or store the contents of your live voice or video calls.</strong> We collect ephemeral session metadata including call duration, timestamps, connection quality diagnostics, and completion status.
+        </li>
+        <li>
+          <strong>Device, Diagnostics &amp; Analytics Data:</strong> Device model, OS version, unique device identifier, Android Advertising ID, IP address, network carrier, app usage events, and crash logs.
         </li>
         <li>
           <strong>Financial &amp; Transaction Logs:</strong> Wallet top-up records, wallet balance history, and guide payout withdrawal records. Sensitive card and banking data for wallet top-ups are processed through Google Play Billing.
@@ -37,10 +43,13 @@ export default function PrivacyPage() {
       <h2>2. Device Permissions &amp; Foreground Services</h2>
       <ul>
         <li>
-          <strong>Microphone:</strong> Engaged strictly during user-initiated voice and video calls; deactivated immediately upon call termination.
+          <strong>Microphone:</strong> Used during user-initiated voice and video calls and when you choose to record a voice or video intro; deactivated immediately when not in use.
         </li>
         <li>
-          <strong>Camera:</strong> Used strictly during user-initiated 1-on-1 video calls or profile avatar uploads. Video frames are never archived.
+          <strong>Camera:</strong> Used during user-initiated 1-on-1 video calls, profile or chat photo uploads, and video intro recordings. Live call video streams are never archived.
+        </li>
+        <li>
+          <strong>Location:</strong> Requested only with your permission (<code>ACCESS_COARSE_LOCATION</code> and <code>ACCESS_FINE_LOCATION</code>) to populate your state and district. You can disable location access at any time in your Android device settings.
         </li>
         <li>
           <strong>Foreground Services (Android 14+):</strong> Runs a persistent notification strictly while a live call is active so call audio stays connected cleanly.
@@ -50,20 +59,21 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
-      <h2>3. Third-Party Sub-Processors &amp; SDKs</h2>
+      <h2>3. Third-Party Services &amp; SDKs</h2>
       <ul>
         <li><strong>Agora.io:</strong> Real-time encrypted SRTP/DTLS audio &amp; video relay.</li>
-        <li><strong>Google Firebase:</strong> Phone Auth OTP, Firebase Cloud Messaging (FCM), and Crashlytics.</li>
+        <li><strong>Google (Google Sign-In &amp; Firebase):</strong> Google Sign-In for authentication, Firebase Analytics for app usage events, Firebase Cloud Messaging (FCM) for notifications, and Firebase Crashlytics for crash diagnostics.</li>
+        <li><strong>Meta (Facebook) App Events:</strong> Receives app usage events and your device&apos;s advertising ID for app analytics and ad measurement.</li>
         <li><strong>Google Play Billing:</strong> Payment processing for wallet top-ups in the Android app.</li>
       </ul>
       <p>
-        <strong>Non-Sale Commitment:</strong> Frze does not sell, rent, lease, or trade personal data to data brokers or third-party advertisers.
+        <strong>Data Sharing &amp; Advertising Choice:</strong> Frze does not sell, rent, lease, or trade your personal data to data brokers. Except for app events and the device advertising ID sent to Meta App Events as described above, we do not share personal data with third-party advertisers. You can reset or limit use of your Android Advertising ID at any time in your device&apos;s privacy settings.
       </p>
 
       <h2>4. Data Security, Encryption &amp; Retention</h2>
       <ul>
         <li><strong>Encryption in Transit &amp; at Rest:</strong> All API traffic uses HTTPS / TLS 1.3 encryption in transit, live Agora streams use SRTP/DTLS encryption, and stored account databases use AES-256 encryption at rest.</li>
-        <li><strong>Retention Schedule:</strong> Account data is retained only while your account remains active. Upon deletion, personal profile records, mobile numbers, avatars, and active tokens are permanently purged within 30 days, except statutory GST/tax invoices retained as required by Indian law.</li>
+        <li><strong>Retention Schedule:</strong> Account data and user-generated content are retained while your account remains active (and 24-hour tips/statuses expire from public display after 24 hours, subject to safety/moderation records). Upon deletion, personal profile records, email addresses, profile photos, user-generated content, and active tokens are permanently purged within 30 days, except statutory GST/tax invoices retained as required by Indian law or records required for safety and legal compliance.</li>
       </ul>
 
       <h2>5. Age Eligibility</h2>
