@@ -13,6 +13,8 @@ export const FRZE_CONFIG = {
   grievanceEmail: "frzeapp@gmail.com",
   supportPhone: "+91 96253 51900",
   supportPhoneHref: "tel:+919625351900",
+  instagramUrl: "https://www.instagram.com/frzeapp",
+  whatsappUrl: "https://wa.me/919625351900",
   playStoreUrl:
     process.env.NEXT_PUBLIC_PLAY_STORE_URL ||
     "https://play.google.com/store/apps/details?id=com.frze.app",

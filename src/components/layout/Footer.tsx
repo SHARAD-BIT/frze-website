@@ -11,6 +11,29 @@ export const POLICY_LINKS = [
   { href: "/delete-account", label: "Account Deletion" },
 ];
 
+const SOCIAL_LINKS = [
+  {
+    href: FRZE_CONFIG.instagramUrl,
+    label: "Frze on Instagram",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8}>
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    href: FRZE_CONFIG.whatsappUrl,
+    label: "Chat with Frze on WhatsApp",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="currentColor">
+        <path d="M12.04 2a9.9 9.9 0 0 0-8.52 14.93L2 22l5.2-1.48A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.09.88.9-3-.2-.31a8.2 8.2 0 1 1 6.87 3.76Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.75 1.58.68 2.19.74 2.98.62.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.5-.27Z" />
+      </svg>
+    ),
+  },
+];
+
 export function Footer() {
   const linkClass = "text-[var(--on-night-muted)] transition-colors hover:text-white";
   return (
@@ -27,6 +50,21 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--on-night-muted)]">
               Private 1-on-1 advice sessions for dating clarity, breakup recovery and relationship decisions.
             </p>
+            <ul className="mt-6 flex gap-3">
+              {SOCIAL_LINKS.map((s) => (
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--night-line)] text-white transition-colors hover:bg-white/10"
+                  >
+                    {s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav aria-label="Site" className="lg:col-span-2">
