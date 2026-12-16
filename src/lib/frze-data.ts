@@ -197,7 +197,7 @@ export interface SampleGuide {
   /** ids from TOPICS */
   topics: string[];
   languages: string[];
-  /** A painted, blurred stand-in. Sample guides are not people, so no real photo is used. */
+  /** An AI-generated portrait. It does not show a real person or a real guide. */
   photo: string;
 }
 
@@ -208,7 +208,7 @@ export interface SampleGuide {
 export const SAMPLE_GUIDES: SampleGuide[] = [
   {
     id: "g1",
-    name: "Sample Guide A",
+    name: "Professional A",
     initials: "A",
     city: "Delhi",
     tagline: "Honest perspective on dating clarity and finding your next step.",
@@ -219,7 +219,7 @@ export const SAMPLE_GUIDES: SampleGuide[] = [
   },
   {
     id: "g2",
-    name: "Sample Guide B",
+    name: "Professional B",
     initials: "B",
     city: "Mumbai",
     tagline: "Clear, grounded guidance for breakup recovery and moving on.",
@@ -230,7 +230,7 @@ export const SAMPLE_GUIDES: SampleGuide[] = [
   },
   {
     id: "g3",
-    name: "Sample Guide C",
+    name: "Professional C",
     initials: "C",
     city: "Bengaluru",
     tagline: "Real-world advice on communication, trust, and relationship calls.",
@@ -241,7 +241,7 @@ export const SAMPLE_GUIDES: SampleGuide[] = [
   },
   {
     id: "g4",
-    name: "Sample Guide D",
+    name: "Professional D",
     initials: "D",
     city: "Chandigarh",
     tagline: "Helping you untangle relationship doubts and think clearly.",

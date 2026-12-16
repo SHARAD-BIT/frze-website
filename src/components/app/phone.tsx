@@ -85,7 +85,7 @@ export function Toast({ children }: { children: React.ReactNode }) {
 /** A sample guide's picture. `head` crops it to the face for round avatars. */
 export function GuidePhoto({ src, head = false, className = "" }: { src: string; head?: boolean; className?: string }) {
   return (
-    // The files are about 4 KB each, so there is nothing for the image optimizer to do.
+    // Small pre-sized WebP files, so there is nothing for the image optimizer to do.
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
