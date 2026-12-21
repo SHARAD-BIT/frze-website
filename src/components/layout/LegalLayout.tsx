@@ -35,7 +35,9 @@ export function LegalLayout({
               Last updated {updatedAt} · {FRZE_CONFIG.legalEntity} ·{" "}
               <a href={`mailto:${FRZE_CONFIG.supportEmail}`} className="text-[var(--accent)] hover:underline">{FRZE_CONFIG.supportEmail}</a>{" "}
               ·{" "}
-              <a href={FRZE_CONFIG.supportPhoneHref} className="text-[var(--accent)] hover:underline">{FRZE_CONFIG.supportPhone}</a>
+              <a href={FRZE_CONFIG.supportPhoneHref} className="text-[var(--accent)] hover:underline">{FRZE_CONFIG.supportPhone}</a>{" "}
+              ·{" "}
+              <a href={FRZE_CONFIG.supportPhone2Href} className="text-[var(--accent)] hover:underline">{FRZE_CONFIG.supportPhone2}</a>
             </p>
           </header>
 

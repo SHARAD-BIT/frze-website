@@ -31,13 +31,21 @@ const jsonLd = {
       },
       slogan: FRZE_CONFIG.tagline,
       email: FRZE_CONFIG.supportEmail,
-      telephone: FRZE_CONFIG.supportPhone,
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "customer support",
-        email: FRZE_CONFIG.supportEmail,
-        telephone: FRZE_CONFIG.supportPhone,
-      },
+      telephone: [FRZE_CONFIG.supportPhone, FRZE_CONFIG.supportPhone2],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: FRZE_CONFIG.supportEmail,
+          telephone: FRZE_CONFIG.supportPhone,
+        },
+        {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: FRZE_CONFIG.supportEmail,
+          telephone: FRZE_CONFIG.supportPhone2,
+        },
+      ],
     },
     {
       "@type": "WebSite",

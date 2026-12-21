@@ -94,6 +94,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><a href={`mailto:${FRZE_CONFIG.supportEmail}`} className={linkClass}>{FRZE_CONFIG.supportEmail}</a></li>
               <li><a href={FRZE_CONFIG.supportPhoneHref} className={linkClass}>{FRZE_CONFIG.supportPhone}</a></li>
+              <li><a href={FRZE_CONFIG.supportPhone2Href} className={linkClass}>{FRZE_CONFIG.supportPhone2}</a></li>
               <li className="text-[var(--on-night-muted)]">{FRZE_CONFIG.location}</li>
               <li><Link href="/contact" className={linkClass}>Send us a message</Link></li>
             </ul>

@@ -52,8 +52,11 @@ export default function HelpPage() {
             <div className="border-t border-[var(--border)] py-5 sm:pr-6">
               <dt className="text-sm text-[var(--text-muted)]">Phone</dt>
               <dd className="mt-1.5 font-semibold">
-                <a href={FRZE_CONFIG.supportPhoneHref} className="whitespace-nowrap hover:text-[var(--accent)]">
+                <a href={FRZE_CONFIG.supportPhoneHref} className="block whitespace-nowrap hover:text-[var(--accent)]">
                   {FRZE_CONFIG.supportPhone}
+                </a>
+                <a href={FRZE_CONFIG.supportPhone2Href} className="mt-1 block whitespace-nowrap hover:text-[var(--accent)]">
+                  {FRZE_CONFIG.supportPhone2}
                 </a>
               </dd>
             </div>

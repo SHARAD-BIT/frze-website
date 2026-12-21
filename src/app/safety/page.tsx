@@ -230,6 +230,13 @@ export default function SafetyPage() {
                     className="whitespace-nowrap font-semibold text-[var(--text)] underline underline-offset-4 hover:text-[var(--accent)]"
                   >
                     {FRZE_CONFIG.supportPhone}
+                  </a>{" "}
+                  or{" "}
+                  <a
+                    href={FRZE_CONFIG.supportPhone2Href}
+                    className="whitespace-nowrap font-semibold text-[var(--text)] underline underline-offset-4 hover:text-[var(--accent)]"
+                  >
+                    {FRZE_CONFIG.supportPhone2}
                   </a>
                   . Say who the report is about and when the call took place.
                 </p>

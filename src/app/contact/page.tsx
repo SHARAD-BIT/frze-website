@@ -46,8 +46,11 @@ export default async function ContactPage({
               <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-t border-[var(--border)] py-4">
                 <dt className="text-sm text-[var(--text-muted)]">Phone</dt>
                 <dd className="font-semibold">
-                  <a href={FRZE_CONFIG.supportPhoneHref} className="hover:text-[var(--accent)]">
+                  <a href={FRZE_CONFIG.supportPhoneHref} className="block hover:text-[var(--accent)]">
                     {FRZE_CONFIG.supportPhone}
+                  </a>
+                  <a href={FRZE_CONFIG.supportPhone2Href} className="mt-1 block hover:text-[var(--accent)]">
+                    {FRZE_CONFIG.supportPhone2}
                   </a>
                 </dd>
               </div>

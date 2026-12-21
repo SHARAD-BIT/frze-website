@@ -101,6 +101,10 @@ export default function PrivacyPage() {
         or{" "}
         <a href={FRZE_CONFIG.supportPhoneHref} className="text-[var(--accent)] underline">
           {FRZE_CONFIG.supportPhone}
+        </a>{" "}
+        or{" "}
+        <a href={FRZE_CONFIG.supportPhone2Href} className="text-[var(--accent)] underline">
+          {FRZE_CONFIG.supportPhone2}
         </a>. {FRZE_CONFIG.legalEntity} is based in {FRZE_CONFIG.location}.
       </p>
     </LegalLayout>
