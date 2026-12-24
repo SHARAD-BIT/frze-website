@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { FRZE_CONFIG, NAV_LINKS } from "@/lib/frze-data";
+import { CookieSettingsLink } from "@/components/tracking/Tracking";
 
 export const POLICY_LINKS = [
   { href: "/privacy", label: "Privacy Policy" },
@@ -86,6 +87,7 @@ export function Footer() {
                   <Link href={l.href} className={linkClass}>{l.label}</Link>
                 </li>
               ))}
+              <CookieSettingsLink className={linkClass} />
             </ul>
           </nav>
 

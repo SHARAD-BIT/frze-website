@@ -69,7 +69,11 @@ export default function PrivacyPage() {
         <li><strong>Google Play Billing:</strong> Payment processing for wallet top-ups in the Android app.</li>
       </ul>
       <p>
-        <strong>Data Sharing &amp; Advertising Choice:</strong> Frze does not sell, rent, lease, or trade your personal data to data brokers. Except for app events and the device advertising ID sent to Meta App Events as described above, we do not share personal data with third-party advertisers. You can reset or limit use of your Android Advertising ID at any time in your device&apos;s privacy settings.
+        <strong>Data Sharing &amp; Advertising Choice:</strong> Frze does not sell, rent, lease, or trade your personal data to data brokers. Except for app events and the device advertising ID sent to Meta App Events as described above, and the website cookie data described below (only if you accept it), we do not share personal data with third-party advertisers. You can reset or limit use of your Android Advertising ID at any time in your device&apos;s privacy settings.
+      </p>
+
+      <p>
+        <strong>Website cookies (frzeapp.in):</strong> If you accept the cookie banner on our website, Meta (Meta Pixel) and Google (Google Analytics) set cookies and receive the pages you view, whether you tap the Google Play link or send a form, and the ad campaign that brought you to the site. We use this to measure our advertising and see how the site is used. These cookies are not set unless you accept, and you can change your choice at any time with &ldquo;Cookie settings&rdquo; at the bottom of any page. The Google Play link on our website also carries the campaign name, so the app can tell which ad led to an install; the ad click ID is included only if you accepted.
       </p>
 
       <h2>4. Data Security, Encryption &amp; Retention</h2>

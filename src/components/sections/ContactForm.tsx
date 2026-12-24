@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Primitives";
 import { FRZE_CONFIG } from "@/lib/frze-data";
+import { trackEvent } from "@/lib/tracking";
 
 /**
  * The `value`s are what the enquiry API stores and what other pages link to
@@ -80,6 +81,7 @@ export function ContactForm({ defaultType = DEFAULT_TYPE }: { defaultType?: stri
         setFeedback(/backend|api\./i.test(text) ? "" : text);
         return;
       }
+      trackEvent("contact_submit");
       setStatus("success");
       setFeedback("Thank you. Your message has reached the Frze team, and we will reply to the email address you gave.");
       setForm({

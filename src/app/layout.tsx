@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FRZE_CONFIG } from "@/lib/frze-data";
 import { OG_BASE } from "@/lib/seo";
+import { Tracking } from "@/components/tracking/Tracking";
 
 // Poppins is the app's own typeface; Fraunces is used for headlines only.
 const poppins = localFont({
@@ -81,6 +82,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <Tracking />
         </ThemeProvider>
       </body>
     </html>

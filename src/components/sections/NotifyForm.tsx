@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Primitives";
 import { FRZE_CONFIG } from "@/lib/frze-data";
+import { trackEvent } from "@/lib/tracking";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -51,6 +52,7 @@ export function NotifyForm({ className = "" }: { className?: string }) {
         setStatus("error");
         return;
       }
+      trackEvent("waitlist_signup");
       setStatus("sent");
     } catch {
       setError("We could not send that. Check your connection and try again.");

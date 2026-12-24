@@ -21,7 +21,7 @@ const STATIC_ROUTES: Array<Omit<Entry, "url" | "lastModified"> & { path: string;
   { path: "/help", lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.7 },
   { path: "/blog", lastModified: "2026-12-15", changeFrequency: "weekly", priority: 0.7 },
   { path: "/community-guidelines", lastModified: "2026-12-15", changeFrequency: "yearly", priority: 0.4 },
-  { path: "/privacy", lastModified: "2026-12-21", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy", lastModified: "2026-12-24", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", lastModified: "2026-12-15", changeFrequency: "yearly", priority: 0.3 },
   { path: "/refund-policy", lastModified: "2026-12-15", changeFrequency: "yearly", priority: 0.3 },
   { path: "/delete-account", lastModified: "2026-12-15", changeFrequency: "yearly", priority: 0.3 },
