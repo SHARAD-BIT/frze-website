@@ -15,6 +15,33 @@ export const metadata: Metadata = {
 };
 
 const siteUrl = FRZE_CONFIG.siteUrl.replace(/\/$/, "");
+
+/**
+ * The app itself, for search engines. Only present once the Google Play listing
+ * exists (FRZE_CONFIG.playStoreLive): before that there is nothing to point at.
+ * No aggregateRating or review on purpose. Add one only from real Play ratings.
+ */
+const appLd = FRZE_CONFIG.playStoreLive
+  ? [
+      {
+        "@type": "MobileApplication",
+        "@id": `${siteUrl}/#app`,
+        name: "Frze",
+        alternateName: "Frze App",
+        description: FRZE_CONFIG.description,
+        operatingSystem: "Android",
+        applicationCategory: "LifestyleApplication",
+        url: `${siteUrl}/download`,
+        installUrl: FRZE_CONFIG.playStoreUrl,
+        sameAs: [FRZE_CONFIG.playStoreUrl],
+        countriesSupported: "IN",
+        // Installing is free; sessions are paid by the minute from the in-app wallet.
+        offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+        publisher: { "@id": `${siteUrl}/#organization` },
+      },
+    ]
+  : [];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -32,6 +59,7 @@ const jsonLd = {
         height: 1024,
       },
       slogan: FRZE_CONFIG.tagline,
+      ...(FRZE_CONFIG.playStoreLive ? { sameAs: [FRZE_CONFIG.playStoreUrl] } : {}),
       email: FRZE_CONFIG.supportEmail,
       telephone: [FRZE_CONFIG.supportPhone, FRZE_CONFIG.supportPhone2],
       contactPoint: [
@@ -58,6 +86,7 @@ const jsonLd = {
       description: FRZE_CONFIG.description,
       publisher: { "@id": `${siteUrl}/#organization` },
     },
+    ...appLd,
   ],
 };
 

@@ -22,8 +22,10 @@ export const FRZE_CONFIG = {
     "https://play.google.com/store/apps/details?id=com.frze.app",
   /**
    * The app is not published on Google Play yet. While this is false, store
-   * buttons read "Coming soon on Google Play" instead of linking to a 404.
-   * Set NEXT_PUBLIC_PLAY_STORE_LIVE=true (or change this line) on launch day.
+   * buttons read "Coming soon on Google Play" instead of linking to a 404, and
+   * the home page's structured data leaves the app and its listing out.
+   * Set NEXT_PUBLIC_PLAY_STORE_LIVE=true (or change this line) on launch day,
+   * after checking that playStoreUrl above opens the real listing.
    */
   playStoreLive: process.env.NEXT_PUBLIC_PLAY_STORE_LIVE === "true",
   location: "New Delhi, India",
