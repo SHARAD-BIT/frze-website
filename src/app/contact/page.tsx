@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { FRZE_CONFIG } from "@/lib/frze-data";
 import { ArrowLink } from "@/components/ui/Primitives";
@@ -7,6 +8,7 @@ import { GetAppBand } from "@/components/sections/GetAppBand";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
+  openGraph: openGraphFor("/contact"),
   title: "Contact",
   description:
     "Write to the Frze team about a session, your wallet, your account, a safety concern, or becoming a guide. Email and phone details are on this page.",

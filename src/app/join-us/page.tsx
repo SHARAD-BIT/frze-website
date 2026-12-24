@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { Check, X } from "lucide-react";
 import { ArrowLink, SectionHead, StoreButton } from "@/components/ui/Primitives";
@@ -7,6 +8,7 @@ import { GuideProfileBuilder } from "@/components/sections/GuideProfileBuilder";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/join-us" },
+  openGraph: openGraphFor("/join-us"),
   title: "Become a guide",
   description:
     "Give 1-on-1 relationship advice on Frze by voice or video call. Preview your guide profile, see the application steps, how you are paid and the standards every guide follows.",

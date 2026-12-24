@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { getBlogPosts } from "@/lib/frze-api";
 import { BlogIndex, type BlogIndexPost } from "@/components/sections/BlogIndex";
@@ -6,6 +7,7 @@ import { GetAppBand } from "@/components/sections/GetAppBand";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
+  openGraph: openGraphFor("/blog"),
   title: "Articles",
   description:
     "Practical articles from Frze on dating clarity, moving on from a breakup and relationship decisions, plus how 1-on-1 advice sessions work.",

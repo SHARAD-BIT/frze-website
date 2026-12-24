@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
@@ -6,6 +7,7 @@ import { FRZE_CONFIG } from "@/lib/frze-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
+  openGraph: openGraphFor("/privacy"),
   title: "Privacy Policy",
   description:
     "How Frze handles personal data in the Android app for 1-on-1 advice sessions and on this website.",

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { FRZE_CONFIG } from "@/lib/frze-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/community-guidelines" },
+  openGraph: openGraphFor("/community-guidelines"),
   title: "Community Guidelines",
   description:
     "Frze Community Guidelines: the rules callers and guides follow for safe, respectful 1-on-1 advice sessions.",

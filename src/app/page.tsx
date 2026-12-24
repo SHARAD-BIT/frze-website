@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { FRZE_CONFIG } from "@/lib/frze-data";
 import { ArrowLink, Button, SectionHead } from "@/components/ui/Primitives";
@@ -7,9 +8,10 @@ import { TopicExplorer } from "@/components/sections/TopicExplorer";
 import { SessionCost } from "@/components/sections/SessionCost";
 import { GetAppBand } from "@/components/sections/GetAppBand";
 
-// Canonical only — no openGraph here, or it would replace the layout's og:site_name.
+// openGraphFor() carries the layout's og:site_name, type and locale along with og:url.
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  openGraph: openGraphFor("/"),
 };
 
 const siteUrl = FRZE_CONFIG.siteUrl.replace(/\/$/, "");

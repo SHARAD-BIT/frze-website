@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -11,6 +12,7 @@ const live = FRZE_CONFIG.playStoreLive;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/download" },
+  openGraph: openGraphFor("/download"),
   title: "Get the app",
   description: live
     ? "Get Frze for Android on Google Play: private 1-on-1 advice sessions about dating, breakups and relationships, by voice or video, paid by the minute."

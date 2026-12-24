@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { FRZE_CONFIG } from "@/lib/frze-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/refund-policy" },
+  openGraph: openGraphFor("/refund-policy"),
   title: "Wallet & Refund Policy",
   description: "How wallet top-ups, per-minute fees, billing errors and refunds are handled on Frze.",
 };

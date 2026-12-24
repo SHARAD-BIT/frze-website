@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { FRZE_CONFIG } from "@/lib/frze-data";
@@ -6,6 +7,7 @@ import { Button } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/delete-account" },
+  openGraph: openGraphFor("/delete-account"),
   title: "Account & Data Deletion",
   description: "Request permanent deletion of your Frze account and personal data.",
 };

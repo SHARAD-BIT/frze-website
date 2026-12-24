@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { ArrowLink } from "@/components/ui/Primitives";
 import { GetAppBand } from "@/components/sections/GetAppBand";
@@ -7,6 +8,7 @@ import { SessionWalkthrough } from "@/components/sections/SessionWalkthrough";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/how-it-works" },
+  openGraph: openGraphFor("/how-it-works"),
   title: "How a session works",
   description:
     "Step through a Frze session on the app's own screens: say what you need help with, read a guide's profile and per-minute rate, call by voice or video, and pay by the minute from your wallet.",

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getBlogPostBySlug } from "@/lib/frze-api";
 import { FRZE_CONFIG } from "@/lib/frze-data";
+import { openGraphFor } from "@/lib/seo";
 import { ArrowLink } from "@/components/ui/Primitives";
 import { GetAppBand } from "@/components/sections/GetAppBand";
 
@@ -15,10 +16,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
+  const path = post ? `/blog/${encodeURIComponent(post.slug)}` : undefined;
   return {
     title: post?.title || "Article",
     description: post?.excerpt,
-    alternates: post ? { canonical: `/blog/${encodeURIComponent(post.slug)}` } : undefined,
+    alternates: path ? { canonical: path } : undefined,
+    openGraph: path ? openGraphFor(path) : undefined,
   };
 }
 

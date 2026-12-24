@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { FRZE_CONFIG } from "@/lib/frze-data";
 import { FAQ_CATEGORIES } from "@/lib/faq-data";
@@ -8,6 +9,7 @@ import { GetAppBand } from "@/components/sections/GetAppBand";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/help" },
+  openGraph: openGraphFor("/help"),
   title: "Help and FAQ",
   description:
     "Answers about Frze advice sessions: topics, per-minute rates, the wallet and refunds, privacy, reporting and blocking, becoming a guide, and your account.",

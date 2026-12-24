@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FRZE_CONFIG } from "@/lib/frze-data";
+import { OG_BASE } from "@/lib/seo";
 
 // Poppins is the app's own typeface; Fraunces is used for headlines only.
 const poppins = localFont({
@@ -64,11 +65,8 @@ export const metadata: Metadata = {
   description: FRZE_CONFIG.description,
   metadataBase: new URL(FRZE_CONFIG.siteUrl),
   applicationName: "Frze",
-  openGraph: {
-    siteName: "Frze",
-    type: "website",
-    locale: "en_IN",
-  },
+  // No og:url here: it would be inherited by pages that don't set their own (e.g. not-found).
+  openGraph: OG_BASE,
 };
 
 export default function RootLayout({

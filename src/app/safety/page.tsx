@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import { Flag, MoreVertical } from "lucide-react";
 import { FRZE_CONFIG } from "@/lib/frze-data";
@@ -8,6 +9,7 @@ import { SafetyControls } from "@/components/sections/SafetyControls";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/safety" },
+  openGraph: openGraphFor("/safety"),
   title: "Safety and reporting",
   description:
     "How Frze keeps 1-on-1 advice sessions safe: guides are reviewed before they appear, calls are not recorded, and report and block are on every call screen. Try the controls on this page.",

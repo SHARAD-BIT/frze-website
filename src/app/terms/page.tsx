@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
@@ -6,6 +7,7 @@ import { FRZE_CONFIG } from "@/lib/frze-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
+  openGraph: openGraphFor("/terms"),
   title: "Terms of Service",
   description:
     "Terms of Service for Frze: eligibility, conduct rules for 1-on-1 advice sessions, the wallet and per-minute fees.",
