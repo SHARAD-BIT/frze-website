@@ -12,7 +12,7 @@ type Entry = MetadataRoute.Sitemap[number];
  * that moves on every fetch tells Google nothing, and it stops trusting the field.
  */
 const STATIC_ROUTES: Array<Omit<Entry, "url" | "lastModified"> & { path: string; lastModified: string }> = [
-  { path: "/", lastModified: "2026-12-21", changeFrequency: "weekly", priority: 1 },
+  { path: "/", lastModified: "2026-12-24", changeFrequency: "weekly", priority: 1 },
   { path: "/how-it-works", lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.9 },
   { path: "/join-us", lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.9 },
   { path: "/download", lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.9 },
