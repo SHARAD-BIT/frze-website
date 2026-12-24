@@ -2,7 +2,7 @@ export const FRZE_CONFIG = {
   brandName: "Frze",
   tagline: "Freeze the moment",
   description:
-    "Private 1-on-1 advice sessions for dating clarity, breakup recovery and relationship decisions. Speak to a guide on Frze by voice or video and pay by the minute, with no subscription.",
+    "Private 1-on-1 advice sessions for dating clarity, breakup recovery and relationship decisions. Speak to a guide on the Frze app by voice or video and pay by the minute, with no subscription.",
   legalEntity: "FY Technologies",
   domain: "frzeapp.in",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://frzeapp.in",

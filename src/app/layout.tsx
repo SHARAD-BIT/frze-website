@@ -59,7 +59,7 @@ const frauncesRupee = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: `Frze — ${FRZE_CONFIG.tagline} | 1-on-1 relationship advice sessions`,
+    default: `Frze App — ${FRZE_CONFIG.tagline} | 1-on-1 relationship advice sessions`,
     template: "%s | Frze",
   },
   description: FRZE_CONFIG.description,

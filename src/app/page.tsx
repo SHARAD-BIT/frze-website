@@ -121,8 +121,8 @@ export default function HomePage() {
               Freeze the <em>moment</em>
             </h1>
             <p className="lead mt-8 max-w-xl">
-              Before you send that message or make that decision, get an honest second opinion. Frze is private 1-on-1
-              advice for dating, breakups and relationships, by voice or video call.
+              Before you send that message or make that decision, get an honest second opinion. The Frze app is private
+              1-on-1 advice for dating, breakups and relationships, by voice or video call.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Button href="/download" variant="primary" size="lg">
